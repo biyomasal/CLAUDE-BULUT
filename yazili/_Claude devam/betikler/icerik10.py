@@ -11,7 +11,7 @@ CIKTI = [
     ('10.1.8', 'Farklı besin gruplarından enerji eldesi süreçlerini karşılaştırabilme', [2, 1, 1]),
     ('10.1.9', 'Fermantasyon ile ilgili deney yapabilme', [0, 1, 1])]
 SENARYO_NOT = '10.1.5, 10.1.6 ve 10.1.8 her senaryoda var. En çok soru 10.1.5 ve 10.1.6’dan geliyor.'
-ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 16 örnek soru, 2 ek soru\n6 öğrenme çıktısı'
+ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 29 örnek soru, 2 ek soru\n6 öğrenme çıktısı'
 TEKRAR = [('10.1.1', 'ATP yoksa bölünme, aktif taşıma ve sentez durur.'), ('10.1.3', 'Kabarcık oksijendir, kaynağı sudur.'),
           ('10.1.5', 'Otçul: uzun bağırsak. Etçil: kısa bağırsak.'), ('10.1.6', 'Safra yağları küçük damlalara ayırır, enzim değildir.'),
           ('10.1.8', 'Yağ asidi solunuma asetil-CoA’dan katılır.'), ('10.1.9', 'Hamurda CO₂ çıkar, yoğurtta çıkmaz.')]
@@ -95,3 +95,58 @@ SORULAR = [
    [((72, 520, 470, 176), ['*Çeşidi:* Laktik asit fermantasyonu. Bakteriler sebzedeki şekeri laktik aside dönüştürür.', '*Koruma:* Ortam asidik olur, pH düşer. Zararlı mikroorganizmaların çoğalması engellenir.', '*Lezzet:* Turşunun ekşi tadı laktik asitten gelir.'], 16)],
    'Kabın kapalı olması oksijensiz ortam sağlar. Bunu da yaz.'),
 ]
+
+# 2026-2027, 1. dönem 2. yazılı PDF'i (çözümleri aynı PDF'te)
+n1, n2, n3, n4, n5, n6 = [(C, 1, 2, i) for i in range(1, 7)]
+nb = lambda H, *par: birles(C, 10, 553, H, *par)
+NK = lambda H: (40, 0, 522, H)
+duz = (n1, (54, 224, 516, 400), (145, 2), .6)
+nkart = lambda x, o: (n2, (74, 94, 478, 488), (x, 2), o)
+YENI = [
+ O('10.1.3', '', n1, 1, (30, 90, 526, 402), ['farklı derişimlerde çözeltiler', 'karbondioksit miktarını artırır'], 'Sonraki iki soru bu deneyden. Kaplarda yalnızca ne farklı?'),
+ S('10.1.3', '', nb(215, duz, (n1, (50, 431, 520, 522), (50, 112), 1)), '1.1', NK(215), [], ['bağımsız değişkenini ve bağımlı değişkenini'], 'Neyi değiştirdiler, neyi saydılar?',
+   [((112, 141, 402, 19), ['*CO₂ miktarının* üretilen *oksijen miktarına* etkisini belirlemek'], 14), ((168, 162, 346, 19), ['*CO₂ miktarı* (sodyum bikarbonat derişimi)'], 14), ((161, 182, 353, 19), ['*Oksijen miktarı* (5 dakikadaki kabarcık sayısı)'], 14)],
+   '“CO₂ miktarının fotosentez hızına etkisi” de doğru kabul edilir.', True),
+ S('10.1.3', '', nb(305, duz, (n1, (50, 545, 520, 575), (50, 112), 1)), '1.2', NK(305), [], ['kabarcık sayısındaki değişimin', 'nedenini fotosentez olayı ile'], 'Önce değişimi sayıyla yaz, sonra nedenini!',
+   [((79, 146, 435, 156), ['*Değişim:* Kabarcık sayısı artmıştır: 0, 12, 24, 35.', '*Neden:* Derişim arttıkça ortamdaki *CO₂* artar. CO₂ fotosentezde kullanıldığı için fotosentez hızlanır, daha çok *oksijen* çıkar.', '*Düzenek 1:* Yeterli CO₂ olmadığından kabarcık görülmemiştir.'], 16)],
+   'CO₂ artışı fotosentezi belirli bir düzeye kadar hızlandırır.', True),
+ O('10.1.5', '', n2, 2, (30, 42, 526, 490), ['beslenme biçimlerine bağlı sindirim adaptasyonlarını'], 'Sonraki iki soru bu karttan. Diş, mide ve bağırsağı karşılaştır!'),
+ S('10.1.5', '', nb(345, nkart(155, .62), (n2, (50, 497, 520, 527), (50, 250), 1)), '2.1', NK(345), [], ['kartta kullanılan üç yapısal ölçütü'], 'Üç ölçüt, her biri ayrı puan!',
+   [((79, 283, 435, 60), ['*1.* Diş yapısı', '*2.* Mide yapısı (bölme sayısı)', '*3.* Bağırsak uzunluğu'], 15)],
+   'Beslenme biçimi yapısal bir ölçüt değildir. Onu yazma.', True),
+ S('10.1.5', '', nb(345, nkart(180, .47), (n2, (50, 611, 520, 641), (50, 191), 1)), '2.2', NK(345), [], ['belirlediğiniz ölçütlere göre'], 'Her hayvan için diş, mide ve bağırsak!',
+   [((79, 224, 435, 119), ['*Bozayı (hepçil):* Kesici, sivri köpek ve geniş öğütücü azı dişleri; tek bölmeli mide; orta uzunlukta bağırsak', '*Kurt (etçil):* Kesici, sivri köpek ve keskin parçalayıcı azı dişleri; tek bölmeli mide; kısa bağırsak', '*Kızıl geyik (otçul):* Öğütücü azı dişleri, üst çenede diş yastığı; dört bölmeli mide; uzun bağırsak'], 14)],
+   'Beslenme biçimi de puanlanıyor: hepçil, etçil, otçul.', True),
+ S('10.1.5', '', n3, '3.1', (40, 42, 522, 265), ['besinleri koparıp parçalayarak alır', 'Dişleri yoktur'], ['ağız ve diş yapısı dışında'], 'Diş yapısını yazma, soru onu dışarıda bırakıyor!',
+   [((79, 188, 435, 74), ['*Mide yapısı* (bölme sayısı)', 'ya da *bağırsak uzunluğu*'], 18)],
+   'Yalnızca “bağırsak” yazmak yetmez, neyini karşılaştırdığını belirt.', True),
+ S('10.1.5', '', nb(275, (n3, (50, 75, 520, 139), (50, 2), 1), (n3, (50, 267, 520, 285), (50, 74), 1)), '3.2', NK(275), ['geviş getirir', 'besinleri gagasıyla alır'], ['belirlediğiniz ölçüte göre gruplandırınız'], 'Önce tanı: etçil, geviş getiren, kuş!',
+   [((79, 97, 435, 175), ['*K (etçil):* Mide tek bölmeli, bağırsak kısa', '*L (geviş getiren otçul):* Mide dört bölmeli (işkembe, börkenek, kırkbayır, şirden), bağırsak uzun', '*M (kuş):* Kursak, bezli mide ve taşlık vardır. Diş olmadığı için besin taşlıkta ezilir. Bağırsağın sonunda kloak bulunur.'], 16)],
+   'Üç canlıyı da aynı ölçüte göre yaz.', True),
+ S('10.1.6', '', n3, 4, (40, 369, 522, 738), ['ince bağırsağının yaklaşık %60', 'çok yemesine rağmen kilo vermesi'], ['kilo kaybı ile yorgunluğun', 'sindirim, emilim ve taşıma süreçleriyle'], 'Tablodan hesap yap: aldığı, attığı, harcadığı!',
+   [((56, 622, 460, 114), ['*Emilim:* Villus ve mikrovillus yüzeyi azalır, kana geçen besin düşer.', '*Kilo kaybı:* Kazanılan enerji 2400 - 960 = 1440 kcal. Açık 2200 - 1440 = *760 kcal*. Açığı kapatmak için depo maddeleri yıkılır.', '*Yorgunluk:* Demir ve vitamin emilimi azalır, hemoglobin düşer. Dokulara az oksijen taşınır, ATP üretimi azalır.'], 15)],
+   '760 kcal’lik açığı hesaplayıp yaz, ayrı puanı var.', True),
+ S('10.1.6', '', n4, '5.1', (40, 42, 522, 404), ['yeterli oksijen ulaşmaktadır'], ['hangi biyolojik süreçleri ifade ettiğini'], 'Tablo başlıkları ipucu veriyor!',
+   [((79, 302, 440, 100), ['*I. Kimyasal sindirim:* Karbonhidrat, yağ ve protein enzimlerle yapı taşlarına parçalanır. Kerem’de aksamıştır.', '*II. Emilim:* Yapı taşları villus ve mikrovilluslardan kana veya lenfe geçer. Yiğit’te aksamıştır.', '*III. Taşıma:* Yapı taşları dolaşımla kas hücrelerine iletilir. Elif’te aksamıştır.'], 14.5)],
+   'Sürecin adını yaz, tanımla, tablodaki kişiyle eşleştir.', True),
+ S('10.1.6', '', nb(305, (n4, (54, 96, 497, 264), (145, 2), .6), (n4, (50, 406, 520, 436), (50, 107), 1)), '5.2', NK(305), [], ['Ayberk ile karşılaştırarak', 'enerji eldesini nasıl etkilediğini'], 'Ayberk’te üç aşama da normal. Diğerlerinde ne farklı?',
+   [((79, 141, 435, 161), ['*Ayberk:* Üç aşama da normaldir, yeterli ATP üretilir.', '*Kerem* sindirimde, *Yiğit* emilimde, *Elif* taşımada aksaklık yaşar.', 'Üçünde de yapı taşları kas hücresine yeterince ulaşamaz. Oksijen yeterli olsa da ATP üretimi düşer.', '*Sonuç:* Bu süreçler birbirine bağlıdır, biri aksarsa enerji eldesi azalır.'], 16)],
+   'Neden-sonuç kur: besin ulaşmaz, ATP azalır, kas güçsüzleşir.', True),
+ O('10.1.8', '', n5, 6, (30, 42, 526, 450), ['hangi basamaktan dâhil olduğuna'], 'Sonraki iki soru bu şemadan. Okların nereye girdiğine bak!'),
+ S('10.1.8', '', nb(325, (n5, (105, 70, 445, 421), (185, 2), .5), (n5, (50, 455, 520, 485), (50, 181), 1)), '6.1', NK(325), [], ['farklı basamaklarından sürece katılmasının'], 'Şemadaki 2C, 3C ve 4C ne anlatıyor?',
+   [((79, 215, 435, 107), ['*Karbon iskeletleri farklıdır.* Amino asitlerin karbon atomu sayıları değişir.', 'Bu yüzden karbon sayısına göre *pirüvat*, *asetil-CoA* ya da *Krebs döngüsü* basamağından solunuma katılırlar.'], 16)],
+   '“Yapıları farklıdır” yetmez, “karbon atomu sayısı” demelisin.', True),
+ S('10.1.8', '', nb(316, (n5, (105, 70, 445, 421), (185, 2), .5), (n5, (50, 570, 520, 702), (50, 181), 1)), '6.2', NK(316), [], ['benzerlik ve farklılıklarını'], 'Üç benzerlik, üç farklılık!',
+   [((91, 240, 198, 24), ['*Krebs döngüsü* ortaktır.'], 14), ((91, 265, 198, 21), ['*ETS* evresi ortaktır.'], 14), ((91, 286, 198, 24), ['*CO₂, H₂O ve ATP* oluşur.'], 14),
+    ((304, 240, 204, 24), ['*Yapı birimleri* farklıdır.'], 14), ((304, 265, 204, 21), ['Katıldıkları *basamak* farklıdır.'], 14), ((304, 286, 204, 24), ['*Azotlu atık* yalnızca proteinde oluşur.'], 14)],
+   'Azotlu atık amonyaktır. Karbonhidrat ve yağda azot yoktur.', True),
+ O('10.1.9', '', n6, 7, (30, 42, 526, 308), ['kullanabileceğiniz'], 'Sonraki soru bu malzemelerden. Hangisi gereksiz?'),
+ S('10.1.9', '', nb(345, (n6, (54, 90, 480, 306), (175, 2), .5), (n6, (50, 312, 520, 342), (50, 112), 1), (n6, (50, 346, 520, 362), (50, 144), 1), (n6, (50, 407, 520, 423), (50, 194), 1)), '7.1', NK(345), [], ['basit bir', 'deney düzeneği tasarlayınız'], 'Kontrol grubu kurmayı unutma!',
+   [((79, 162, 435, 30), ['Cam şişe, ılık su, maya, toz şeker, balon, termometre'], 16),
+    ((79, 212, 435, 131), ['*1.* İki şişeye 200’er mL ılık su konur.', '*2.* Birinciye yalnızca maya eklenir *(kontrol grubu).*', '*3.* İkinciye maya ve 2 çay kaşığı şeker eklenir *(deney grubu).*', '*4.* Sıcaklıkların eşit olduğu termometreyle ölçülür, termometre çıkarılır.', '*5.* Ağızlarına balon takılır, aynı sıcaklıkta bekletilir.', '*6.* Balonların şişmesi 10 dakikada bir not edilir.'], 14)],
+   'İki şişe arasındaki tek fark şeker olmalı.', True),
+ S('10.1.9', '', nb(348, (n6, (50, 462, 520, 567.4), (50, 2), 1), (n6, (78, 568, 520, 585), (78, 107), 1), (n6, (79, 588, 255, 678), (185, 125), .9), (n6, (78, 680, 520, 710), (78, 208), 1)), '7.2', NK(348), ['oksijensiz ortamda'], ['gerçekleştirdiği fermantasyon olaylarını'], 'Balonu yalnızca CO₂ şişirir!',
+   [((79, 241, 435, 104), ['*A (L düzeneği): laktik asit fermantasyonu.* CO₂ çıkmaz, balon şişmez.', '*B (M düzeneği): etil alkol fermantasyonu.* Etil alkolün yanında CO₂ çıkar, balon şişer.', '*K (kontrol):* Şeker tek başına gaz oluşturmaz.'], 15)],
+   'L şişmedi diye “fermantasyon yok” deme. Soruda yaptığı söyleniyor.', True),
+]
+SORULAR = [q for k in CIKTI for q in YENI + SORULAR if q['kod'] == k[0]]      # her çıktıda önce yeni sorular

@@ -13,7 +13,7 @@ CIKTI = [
     ('11.1.8', 'Refleks olayını yorumlayabilme', [1, 1, 0, 1, 1]),
     ('11.1.9', 'İskelet, kas ve eklemlerin eş güdümüyle ilgili eleştirel düşünebilme', [2, 2, 1, 2, 2])]
 SENARYO_NOT = '11.1.5, 11.1.6, 11.1.7 ve 11.1.9 her senaryoda var. En çok soru 11.1.9 ve 11.1.7’den geliyor.'
-ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 16 örnek soru, 2 ek soru\n8 öğrenme çıktısı'
+ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 28 örnek soru, 2 ek soru\n8 öğrenme çıktısı'
 TEKRAR = [('11.1.2 ve 11.1.4', 'Oksin gölgede birikir, gövde ışığa eğilir.'), ('11.1.3', 'Yön varsa tropizma, yoksa nasti.'),
           ('11.1.5', 'Yakına bakınca kas kasılır, mercek kalınlaşır.'), ('11.1.6', 'Hidrada merkez yok, omurgalıda beyin var.'),
           ('11.1.7 ve 11.1.8', 'Duyu, ara, motor. Miyelin hızlandırır.'), ('11.1.9', 'Biceps kasılırsa triceps gevşer.')]
@@ -104,3 +104,61 @@ SORULAR = [
    [((x, y, 100, 15), ['*' + t + '*' if v else t], 11.5) for y, r in ((510.5, ('Silindirik, dallı', 'Uzun, silindirik', 'Mekik')), (526, ('1 ya da 2', 'Çok', '1')), (541, ('Var', 'Var', 'Yok')), (556.5, ('İstemsiz, ritmik', 'İstemli, hızlı', 'İstemsiz, yavaş')), (572, ('Otonom', 'Somatik', 'Otonom'))) for x, t, v in zip((233, 338, 442), r, (r[0] in ('Var', 'İstemsiz, ritmik'), 0, 0))],
    'Kalp kası: çizgili kas gibi bantlı, düz kas gibi istemsiz.', sen=1),
 ]
+
+# 2026-2027, 1. dönem 2. yazılı PDF'i (çözümleri aynı PDF'te)
+n1, n2, n3, n4, n5, n6 = [(C, 1, 2, i) for i in range(1, 7)]
+nb = lambda H, *par: birles(C, 11, 570, H, *par)
+NK = lambda H: (50, 0, 530, H)
+canli = (n2, (60, 120, 530, 226), (150, 2), .6)
+civi = (n3, (118, 121, 472, 285), (165, 2), .7)
+kol = (n6, (109, 256, 482, 394), (178, 2), .62)
+YENI = [
+ O('11.1.5', '', n1, 1, (40, 100, 530, 306), [], 'Sonraki soru bu altı olaydan. Her birinin duyusunu bul!'),
+ S('11.1.5', '', nb(402, (n1, (60, 133, 405, 274), (150, 2), .75), (n1, (60, 277, 530, 306), (60, 110), 1), (n1, (56, 312, 514, 570), (56, 142), 1)), 1, NK(402), [], ['uygun alanlarla eşleştirerek ilgili'], 'Bir olay birden fazla alana yazılabilir!',
+   [((71, 189, 180, 23), ['*L, M, N ve R*'], 19), ((345, 188, 140, 23), ['*L*'], 19), ((71, 313, 190, 23), ['*L ve S,  N ve P*'], 19), ((335, 314, 160, 23), ['*M, N ve R*'], 19)],
+   'Koku talamusa uğramaz. Koku ve tat: kemoreseptör. Basınç ve ses: mekanoreseptör.', True),
+ O('11.1.6', '', n2, 2, (40, 50, 530, 318), ['aynı şiddette ve kısa süreli dokunma'], 'Sonraki iki soru bu tablodan. Mavi çizilen yapılara bak!'),
+ S('11.1.6', '', nb(246, canli, (n2, (60, 332, 530, 508), (60, 68), 1)), '2.1', NK(246), [], ['organizasyon düzeylerini', 'özelleşmiş yapılarını'], 'Terimleri soru veriyor. Doğru satıra yerleştir!',
+   [((175, 148, 168, 28), ['*Sinir ağı* (ağsı sinir sistemi)'], 13), ((351, 148, 168, 28), ['Beyin ve gelişmiş duyu organı *yoktur.*'], 13),
+    ((175, 179, 168, 29), ['*Gangliyon ve sinir kordonu* (ip merdiven)'], 13), ((351, 179, 168, 29), ['Beyin görevi gören *baş gangliyonu* ve duyu organları'], 13),
+    ((175, 210, 168, 29), ['*Merkezî sinir sistemi* (beyin ve omurilik)'], 13), ((351, 210, 168, 29), ['*Beyin ve duyu organları*'], 13)],
+   '“Sinir şeridi” ile “sinir kordonu” eş anlamlı kabul edilir.', True),
+ S('11.1.6', '', nb(275, canli, (n2, (60, 507, 530, 546), (60, 68), 1), (n2, (84, 630, 530, 660), (84, 172), 1)), '2.2', NK(275), [], ['ortak olan bir benzerliği', 'arasındaki bir farklılığı, her iki canlı grubunu da'], 'Farklılıkta iki canlıyı da yaz!',
+   [((87, 109, 435, 60), ['Üçünde de *sinir hücreleri uyartıyı iletir.* Bu hücreler birbirine bağlanarak ağ ya da hat oluşturur.'], 16), ((87, 204, 435, 68), ['*Eklem bacaklıda* gangliyon ve sinir kordonundan oluşan ip merdiven sinir sistemi, *balıkta* beyin ve omurilikten oluşan merkezî sinir sistemi vardır.'], 16)],
+   '“Üçü de tepki verir” geneldir, kısmi puan alır.', True),
+ O('11.1.7', '', n3, 3, (40, 50, 530, 287), ['ayağını hızla geri çekerken', 'kalp atış hızı ve kan basıncı yükselir'], 'Sonraki iki soru bu olaydan. Numaralı nöronları izle!'),
+ S('11.1.7', '', nb(292, civi, (n3, (60, 286.5, 530, 451), (60, 122.5), 1)), '3.1', NK(292), [], ['çeşitlerini ve sinir sistemindeki'], 'Sıra karışık! 1 numara duyu nöronu değil.',
+   [((136, 184, 74, 31), ['*Ara nöron*'], 13), ((217, 184, 292, 31), ['Duyu nöronundan gelen bilgiyi değerlendirir, yanıtı oluşturur.'], 14),
+    ((136, 218, 74, 31), ['*Motor nöron*'], 13), ((217, 218, 292, 31), ['Ara nörondan aldığı yanıtı hedef organa (kasa) iletir.'], 14),
+    ((136, 252, 74, 31), ['*Duyu nöronu*'], 13), ((217, 252, 292, 31), ['Uyartıyı alır, merkezî sinir sistemine iletir.'], 14)],
+   'Omuriliğin içinde kalan ara nöron, kasa giden motor nörondur.', True),
+ S('11.1.7', '', nb(310, civi, (n3, (60, 477, 530, 507), (60, 120), 1)), '3.2', NK(310), [], ['hangi ilişkiyle açıklanabilir'], 'Ayak iskelet kası, kalp ise… Hangi sistem?',
+   [((87, 154, 435, 153), ['*Bölümler eş güdümlü çalışır.*', '*Somatik sinir sistemi* iskelet kaslarını kontrol eder, ayak geri çekilir.', '*Otonom sinir sistemi* kalbin çalışmasını düzenler, kalp atışı hızlanır.', 'İkisi de merkezî sinir sisteminden yönetilir. Farklı tepkiler bu yüzden birlikte oluşur.'], 16)],
+   'Eş güdüm deyip bırakma, her bölümün görevini de yaz.', True),
+ S('11.1.7', '', n4, '4.1', (40, 50, 530, 352), [], ['adlarını ve vücuttaki'], 'Üç yapı: ad VE görev!',
+   [((136, 280, 74, 20), ['*Uç beyin*'], 14), ((217, 280, 292, 20), ['İstemli hareketi başlatma, düşünme, karar verme'], 14),
+    ((136, 303, 74, 20), ['*Beyincik*'], 14), ((217, 303, 292, 20), ['Hareketlerin koordinasyonu, denge'], 14),
+    ((135.5, 327, 75.5, 19), ['*Omurilik soğanı*'], 14), ((217, 326, 292, 20), ['Kalp atışı, kan basıncı, yutma, öksürme'], 14)],
+   'Omurilik soğanı omuriliğin hemen üstündedir. Üstündeki pons ile karıştırma.', True),
+ S('11.1.7', '', nb(330, (n4, (193, 71, 377, 210), (230, 2), .65), (n4, (60, 370, 530, 445), (60, 95), 1)), '4.2', NK(330), ['bırakması gereken anı uyumlu hâle getiremez'], ['K, L ve M yapılarının görevleriyle'], 'Üç olay, üç yapı. Tek tek eşleştir!',
+   [((87, 174, 435, 153), ['*Atışı başlatması: K, uç beyin.* Karar verir, istemli kol hareketini başlatır.', '*Topu bırakma anı: L, beyincik.* Kol ve el hareketinin uyumunu ve zamanlamasını sağlar. Uyum kurulamayınca atış aksar.', '*Solunumun hızlanması: M, omurilik soğanı.* Koşarken artan ihtiyaca göre solunumu hızlandırır.'], 16)],
+   'Her satırda üç şey olsun: olay, yapı, görev.', True),
+ S('11.1.8', '', nb(348, (n5, (60, 62, 530, 258), (85, 2), .9), (n5, (60, 263, 530, 281), (60, 183), 1)), '5.1', NK(348), [], ['isimlerini ve görevlerini belirtiniz'], 'Beş yapı, beş ad, beş görev. Toplam 10 puan!',
+   [((87, 204, 435, 141), ['*1. Reseptör:* Sıcaklığı algılar, impulsu başlatır.', '*2. Duyu nöronu:* İmpulsu omuriliğe taşır.', '*3. Ara nöron:* İmpulsu değerlendirir, motor nörona aktarır.', '*4. Motor nöron:* Yanıtı omurilikten kasa iletir.', '*5. Efektör (kol kası):* Kasılarak elin çekilmesini sağlar.'], 17)],
+   'Refleks yayı hep aynı sırayla ilerler. Numaraları izle.', True),
+ S('11.1.8', '', nb(310, (n5, (93, 98, 483, 238), (145, 2), .7), (n5, (60, 448, 530, 478), (60, 104), 1)), '5.2', NK(310), [], ['oluş sırasına göre'], 'Sıra bozulursa puan gider!',
+   [((87, 137, 435, 170), ['*1.* Reseptör yüksek sıcaklığı algılar, impuls başlar.', '*2.* Duyu nöronu impulsu omuriliğe taşır.', '*3.* Omurilikteki ara nöron uyarıyı değerlendirir, motor nörona aktarır.', '*4.* Motor nöron yanıtı kol kasına iletir.', '*5.* Kas kasılır, el bardaktan çekilir.'], 17)],
+   'Bu refleksi omurilik yönetir. Beynin kararı beklenmez.', True),
+ S('11.1.9', '', nb(310, (n6, (60, 50, 530, 149), (60, 2), 1)), 6, NK(310), ['kırılan kemiğin iyileştiği ancak kas ve eklem'], ['görevleri ve birbirleriyle ilişkileri'], '16 puanlık soru! Kemik, kas ve eklemi ayrı ayrı yaz.',
+   [((87, 106, 435, 201), ['*İskelet:* Destek olur, kaslara tutunma yüzeyi sağlar. Kemik kendiliğinden hareket edemez, onu kas çeker.', '*Eklem:* Kemikleri birleştirir. Hasarlı olduğu için ağrı ve sertlik yapar, dirsek tam bükülüp açılamaz.', '*Kas:* Kasılarak kemiği çeker. Hasarlı kas yeterince kasılamaz, nesne kaldırmak zorlaşır.', '*Sonuç:* Hareket üçünün eş güdümüyle oluşur. Kemiğin iyileşmesi tek başına yetmez.'], 16)],
+   'Dört madde, her biri 4 puan. Sonuç cümlesini atlama.', True),
+ O('11.1.9', '', n6, 7, (40, 213, 530, 397), ['sağ kolunu dirsek ekleminden büker'], 'Sonraki iki soru bu şekilden. K, L ve M nedir?'),
+ S('11.1.9', '', nb(310, kol, (n6, (60, 398, 530, 614), (60, 91), 1)), '7.1', NK(310), ['L ile gösterilen yapı aşınmıştır', 'ön yüzündeki kas grubu ise sağlıklıdır'], ['hareketleri nasıl etkileyeceğini'], 'L eklem kıkırdağı, M arka kol kası!',
+   [((173, 227, 80, 37), ['*Etkilenir:* ağrılı, kısıtlı'], 12.5), ((258, 227, 79, 37), ['*Etkilenir:* ağrılı, kısıtlı'], 12.5), ((342, 227, 169, 37), ['Kıkırdak aşınınca kemik uçları birbirine sürtünür, ağrı olur.'], 12),
+    ((173, 266, 80, 37), ['Büyük ölçüde *yapılır*'], 12.5), ((258, 266, 79, 37), ['*Zayıflar, yavaşlar*'], 12.5), ((342, 266, 169, 37), ['Dirseği arka kas açar. Hasarlı kas yeterince çekemez, kemiği itemez de.'], 12)],
+   'Ön kaslar sağlıklı olduğu için bükme yapılabilir.', True),
+ S('11.1.9', '', nb(330, kol, (n6, (60, 615, 530, 678), (60, 91), 1)), '7.2', NK(330), ['yalnızca kas kütlesini ve kuvvetini'], ['iki farklı riski K ve L ile'], 'K tendon, L eklem kıkırdağı. Her biri için bir risk!',
+   [((87, 158, 435, 169), ['*Tendon riski (K):* Kas hızla güçlenir ama tendon aynı hızda uyum sağlayamaz. Üzerindeki yük artar, zorlanma ve sakatlanma olabilir.', '*Eklem riski (L):* Eklem çevresindeki dokular kısalır, hareket alanı daralır, itme gücü düşer. Hareket azalınca eklem sıvısı kıkırdağı yeterince besleyemez, kıkırdak daha çabuk aşınır.'], 16)],
+   'Gerekçesiz “sakatlanır” yazmak tam puan getirmez.', True),
+]
+SORULAR = [q for k in CIKTI for q in YENI + SORULAR if q['kod'] == k[0]]      # her çıktıda önce yeni sorular
