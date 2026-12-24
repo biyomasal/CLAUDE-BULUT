@@ -328,7 +328,7 @@ def gecis(tip, a, b, u):
     return c
 def isle(a):
     i, yol, sinir = a; L = sahneler(); s = L[i]; n = round(s.sure * FPS); onc = L[i - 1].ciz(L[i - 1].sure) if i else None
-    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-tune', 'animation', '-crf', '23', '-threads', '1', '-pix_fmt', 'yuv420p', '-g', '60', yol], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '27', '-threads', '1', '-pix_fmt', 'yuv420p', '-g', '150', yol], stdin=subprocess.PIPE)
     for k in range(n):
         t = k / FPS; im = s.ciz(t)
         if onc is not None and t < GS: im = gecis(s.giris, onc, im, t / GS)

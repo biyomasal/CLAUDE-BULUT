@@ -13,7 +13,7 @@ SENARYO_NOT = '9.1.2, 9.1.4 ve 9.1.5 her senaryoda var. En çok soru 9.1.4 ve 9.
 KURAL = [('Soruyu oku', 'Soru ekrana gelince metni ve görseli dikkatle incele.'),
          ('Cevabını yaz', 'Süre başlayınca durdur, cevabını deftere yaz.'),
          ('Karşılaştır', 'Cevap yazılırken eksiklerini kendi kâğıdında tamamla.')]
-ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 31 örnek soru\n4 öğrenme çıktısı'
+ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 28 örnek soru\n4 öğrenme çıktısı'
 TEKRAR = [('9.1.1', 'Katkıyı “çünkü” ile gerekçelendir.'), ('9.1.2', 'Bilgi değişebilir, bilimin tek yöntemi yoktur.'),
           ('9.1.2', 'Bağımsız: değiştirdiğin. Bağımlı: ölçtüğün.'), ('9.1.4', 'Dengeliyorsa homeostazi, atıyorsa boşaltım.'),
           ('9.1.4', 'Virüs hücresizdir ama kalıtsal materyali vardır.'), ('9.1.5', 'Suyun öz ısısı yüksektir, molekülleri birbirini çeker.')]
@@ -48,7 +48,7 @@ SORULAR = [
    'Deney olsaydı değiştirilen bir koşul ve kontrol grubu görürdük.', True),
  O('9.1.2', 'Kimsenin inanmadığı bakteri', (C, 1, 1, 2), 3, (30, 38, 526, 410),
    ['aldıkları tıp eğitimi ve benimsedikleri yerleşik görüşler', 'kuşkuyla karşılandı', 'hastalar iki gruba ayrıldı'],
-   'Uzun metin! Sonraki üç soru buradan geliyor. Durdur ve oku.'),
+   'Uzun metin! Sonraki iki soru buradan geliyor. Durdur ve oku.'),
  S('9.1.2', 'Kimsenin inanmadığı bakteri', (C, 1, 1, 2), '3.1', (30, 408, 526, 674),
    ['yerleşik görüşün yerini yeni bir', 'açıklamaya bırakmasını'], ['öne çıkan özelliği gerekçesiyle yazınız'],
    '(I) kuşkuyla ilgiliydi, (II) yeni kanıtla. Özellikleri farklı!',
@@ -172,4 +172,10 @@ YENI = [
    [((87, 156, 435, 172), ['*Bitkilerde:* Magnezyum klorofilin yapısına katılır, demir klorofilin sentezinde görev alır. Eksikliklerinde yapraklar sararır, fotosentez yavaşlar.', '*İnsanlarda:* Magnezyum eksikliğinde kas ve sinirlerin çalışması aksar. Demir eksikliğinde hemoglobin azalır, dokulara az oksijen taşınır.', '*Sonuç:* Aynı mineral farklı canlılarda farklı görev yapabilir.'], 15)],
    'Görevi yazdıktan sonra “eksik olursa” diye devam et.', True),
 ]
-SORULAR = [q for k in CIKTI for q in YENI + SORULAR if q['kod'] == k[0]]      # her çıktıda önce yeni sorular
+# Yeni sorularla aynı şeyi sorduğu için çıkarılan eski sorular (çıktı, kökten bir parça); satırı silersen soru geri gelir
+CIKAN = {
+ ('9.1.2', 'yöntemlerden örnekler vererek'),   # bilimde tek yöntem yoktur: 2.2’deki 1. iddia ile aynı
+ ('9.1.4', 'canlı veya cansız olarak sınıflandırılamamasının'),   # virüs canlı mı: 3.2, 4.2 ve 5.2 ile aynı
+ ('9.1.5', 'günlük hayattan ör'),   # yüzey gerilimi: 6.1 ile aynı
+}
+SORULAR = [q for k in CIKTI for q in YENI + [q for q in SORULAR if (q['kod'], (q['kok'] or [''])[0]) not in CIKAN] if q['kod'] == k[0]]      # her çıktıda önce yeni sorular

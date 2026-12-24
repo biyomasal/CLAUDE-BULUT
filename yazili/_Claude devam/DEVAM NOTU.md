@@ -6,7 +6,7 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - PDF adları düzenlendi. Soru - öğrenme çıktısı çizelgeleri ve senaryo dosyaları 9, 10, 11, 12 klasörlerinde.
 - 9, 10 ve 11. sınıf için eski biçimli "1. Dönem 2. Yazılı Hazırlık Sunumu" hazır (47, 53 ve 57 slayt).
 - 9, 10 ve 11'in yeni biçimli sunumu ve videosu: "Biyoloji N - 2026-2027 - 1. Dönem 2. Yazılı MEB Soruları (hareketli)", .pptx ve .mp4.
-- MEB'in 2026-2027 1. dönem 2. yazılı PDF'leri (24.12.2026'da geldi) eklendi. Yeni sorular kendi öğrenme çıktısının başında. Toplam: 9'da 31 soru, 10'da 29 + 2 ek, 11'de 28 + 2 ek. Slayt: 48, 49, 50. Video: 18-20 dakika.
+- MEB'in 2026-2027 1. dönem 2. yazılı PDF'leri (24.12.2026'da geldi) eklendi. Yeni sorular kendi öğrenme çıktısının başında. Toplam: 9'da 28, 10'da 27, 11'de 26 soru, hepsi MEB sorusu. Slayt: 45, 45, 46.
 - YAZILI klasöründe bu PDF'lerin adı "Biyoloji N - 2026-2027 - 1. Dönem 2. Yazılı.pdf" olmalı.
 
 ## Kararlar (öğretmenin istekleri)
@@ -14,9 +14,11 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - Maskotlu kart biçimi ileride KENDİ örnek sorularımız için kullanılacak.
 - MEB örnek soruları yeniden yazılmayacak: PDF'den birebir ekran görüntüsü alınacak, cevap görüntünün üzerine yazılacak.
 - Videoda geçişler, işaretlemeler ve uyarılar hareketli ve eğlenceli olacak.
-- Dil çocuksu olmayacak: "Hücre Dedektifi", "vaka" gibi ifadeler yok. Kapak: sınıf adı, "1. dönem 2. yazılıya hazırlık", "MEB’in yayımladığı 31 örnek soru", "4 öğrenme çıktısı".
+- Dil çocuksu olmayacak: "Hücre Dedektifi", "vaka" gibi ifadeler yok. Kapak: sınıf adı, "1. dönem 2. yazılıya hazırlık", "MEB’in yayımladığı 28 örnek soru", "4 öğrenme çıktısı".
 - "Sen. 1" değil "Senaryo 1" yazılacak. Soru ekranında yalnızca "SORU 3" yazacak, eğlenceli başlık olmayacak.
 - Alttaki kaynak yalnızca "MEB örnek sorusu, 2023-2024". PDF görüntüsündeki soru numaraları (1., 3.1. gibi) kapatılacak.
+- Yalnızca MEB soruları olacak, kendi yazdığımız ek soru konmayacak (24.12.2026).
+- Aynı şeyi soran sorular tekrar edilmeyecek: yeni PDF'teki kalır, eskisi çıkar. Çıkan 7 eski soru icerik dosyalarındaki CIKAN listesinde, nedeniyle yazılı.
 - Bu hazırlık 9, 10 ve 11 için; 12 hariç. Sorular senaryodaki 1. dönem 2. yazılı çıktılarına göre seçiliyor.
 
 ## Sıradaki iş
@@ -25,11 +27,10 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 ## Öğretmenin bakması gereken cevaplar
 - "MEB çözümüne uygun" yazan cevaplar 2026-2027 çözümlerinden kısaltıldı. "Önerilen cevap" yazanların resmî çözümü yok.
 - 11. sınıfta canavar otu (oksin), Corti'nin sırası ve Taha'nın refleksi (omurilik) soruları. Gül reçeli sorusunda MEB çözümü "L, M, N ve R" derken puanlama satırında "beş durum" yazıyor; çözüm esas alındı.
-- 10.1.8 ve 11.1.6 için MEB sorusu olmadığından ikişer ek soru yazıldı.
 
 ## Teknik
 - Her icerik dosyasında YENI listesi 2026-2027 2. yazılı sorularıdır; SORULAR en sonda öğrenme çıktısına göre birleştirilir.
-- 10 ve 11'in bazı soruları başka sınıfın PDF'inden: `pdf` demetinin 5. ögesi kaynak sınıf. Uzun sorularda `birles()` aynı sorunun parçalarını (görsel, kök, tablo) boşlukları atarak tek kâğıda dizer; `ek()` kendi yazdığımız soruyu çizer.
+- 10 ve 11'in bazı soruları başka sınıfın PDF'inden: `pdf` demetinin 5. ögesi kaynak sınıf. Uzun sorularda `birles()` aynı sorunun parçalarını (görsel, kök, tablo) boşlukları atarak tek kâğıda dizer; `ek()` kendi yazdığımız soruyu çizer (şu an kullanılmıyor).
 - El yazısı yazı tipi ElYazisi.ttf, Patrick Hand'e alt simge rakamları ve ok eklenerek üretildi.
 - `python kontrol.py 10 <YAZILI klasörü>` işaret ve sığma denetimi yapar.
 - Yeni biçim: icerik9.py (PDF konumları, işaretler, cevaplar), ortak.py, video.py, sunum.py.

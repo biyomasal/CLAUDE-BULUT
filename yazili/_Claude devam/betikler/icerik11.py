@@ -1,6 +1,6 @@
 """11. sınıf, 1. dönem 2. yazılı. Biçim için icerik9.py ve icerik10.py'ye bak."""
 from icerik9 import S, O, A, B, C, KURAL
-from ortak import birles, ek
+from ortak import birles
 SINIF, MASKOT, AD = 11, 'noron', '11. Sınıf Biyoloji'
 RENK = dict(dk1='2B1020', lt1='FFFFFF', dk2='5A1238', lt2='FBEFF5', accent1='B3246B', accent2='FFC24A', accent3='35CDBE', accent4='7A6070', accent5='F0703C', accent6='5B6BC0', hlink='B3246B', folHlink='7A6070')
 CIKTI = [
@@ -13,29 +13,15 @@ CIKTI = [
     ('11.1.8', 'Refleks olayını yorumlayabilme', [1, 1, 0, 1, 1]),
     ('11.1.9', 'İskelet, kas ve eklemlerin eş güdümüyle ilgili eleştirel düşünebilme', [2, 2, 1, 2, 2])]
 SENARYO_NOT = '11.1.5, 11.1.6, 11.1.7 ve 11.1.9 her senaryoda var. En çok soru 11.1.9 ve 11.1.7’den geliyor.'
-ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 28 örnek soru, 2 ek soru\n8 öğrenme çıktısı'
+ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 26 örnek soru\n8 öğrenme çıktısı'
 TEKRAR = [('11.1.2 ve 11.1.4', 'Oksin gölgede birikir, gövde ışığa eğilir.'), ('11.1.3', 'Yön varsa tropizma, yoksa nasti.'),
-          ('11.1.5', 'Yakına bakınca kas kasılır, mercek kalınlaşır.'), ('11.1.6', 'Hidrada merkez yok, omurgalıda beyin var.'),
+          ('11.1.5', 'Yakına bakınca kas kasılır, mercek kalınlaşır.'), ('11.1.6', 'Sölenterde merkez yok, omurgalıda beyin var.'),
           ('11.1.7 ve 11.1.8', 'Duyu, ara, motor. Miyelin hızlandırır.'), ('11.1.9', 'Biceps kasılırsa triceps gevşer.')]
 KAPANIS = ('Tüm soruları tamamladın!', 'Zorlandığın soruları işaretle,\nyarın yalnızca onlara dön.\nSınavda başarılar!')
 p2, p3, p4, p5, p6, p7 = [(C, 1, 1, i) for i in range(2, 8)]
 duzenek = lambda x, y, o: (p5, (59, 350, 541, 518), (x, y), o)      # Went düzeneğinin alt yarısı
 ab3 = (B, 1, 1, 3)
 
-def tablo(k, y, sut, bas, sat, h):
-    for j, a in enumerate(bas): k.kutu(sut[j], y, sut[j + 1], y + 21, dolgu=(.98, .88, .93)); k.yaz((sut[j] + sut[j + 1]) / 2, y + 15, a, b=True, orta=True)
-    for i, a in enumerate(sat):
-        Y = y + 21 + i * h; [k.kutu(sut[j], Y, sut[j + 1], Y + h) for j in range(len(bas))]; k.yaz(sut[0] + 8, Y + h / 2 + 4, a)
-def ek1(k):
-    k.yaz(20, 22, 'Bazı hayvanların sinir sistemi özellikleri aşağıda verilmiştir.')
-    for i, (a, t) in enumerate((('a.', 'İp merdiven sinir sistemi'), ('b.', 'Sırt tarafında sinir kordonu, gelişmiş beyin'), ('c.', 'Merkezi olmayan sinir ağı'), ('d.', 'Karın tarafında sinir düğümlü (ganglionlu) sinir kordonu'))): k.yaz(34, 42 + i * 16, a, b=True); k.yaz(50, 42 + i * 16, t)
-    k.yaz(20, 112, 'Canlıları bu özelliklerle eşleştiriniz.', b=True)
-    tablo(k, 122, (20, 130, 180, 480), ('Canlı', 'Harf', 'Uyarıya nasıl tepki verir?'), ('Hidra', 'Planarya', 'Çekirge', 'Kurbağa'), 30)
-    k.yaz(20, 285, 'Canlıları, sinir sisteminde merkezîleşme azdan çoğa doğru olacak şekilde sıralayınız.', b=True)
-def ek2(k):
-    for i, t in enumerate(('Bir öğrenci şu benzetmeyi yapıyor: “Hidranın sinir sistemi, yöneticisi olmayan bir', 'sohbet grubu gibidir; mesaj herkese gider. İnsanın sinir sistemi ise çağrı merkezi', 'gibidir; mesaj önce merkeze gelir, sonra doğru kişiye yönlendirilir.”')): k.yaz(20, 22 + i * 16, t)
-    k.yaz(20, 78, 'Bu benzetmenin sinir sistemlerine uyan iki yönünü ve uymayan bir yönünü yazınız.', b=True)
-    tablo(k, 90, (20, 130, 480), ('', 'Açıklama'), ('1. uyan yön', '2. uyan yön', 'Uymayan yön'), 68)
 
 SORULAR = [
  O('11.1.2', '', p2, 2, (52, 66, 543, 460), ['olgunlaşma ve gelişim süreçlerini', 'döneminde giberellin uygular'], 'Sonraki soru bu metinden. Grupları tek tek karşılaştır!'),
@@ -71,14 +57,6 @@ SORULAR = [
  S('11.1.5', '', (B, 1, 1, 5), 6, (48, 434, 552, 762), ['farklı mesafelerdeki nesnelere'], ['hangi durumlarda ve nasıl'], 'Durumu da yaz, nasıl olduğunu da!',
    [((72, 632, 470, 128), ['*K: Yakına bakış.* Kirpiksi kaslar kasılır, mercek bağları gevşer. Mercek kalınlaşır, ışığı daha çok kırar.', '*L: Uzağa bakış.* Kirpiksi kaslar gevşer, mercek bağları gerilir. Mercek incelir, ışığı daha az kırar.'], 16)],
    'Olayın adı göz uyumudur. Kas kasılınca bağ gevşer, ters yazma.'),
- S('11.1.6', '', ek(500, 330, ek1), 'ek', (0, 0, 500, 330), [], ['özelliklerle eşleştiriniz', 'azdan çoğa doğru'], 'Karın ve sırt farkını atlama!',
-   [((149, 148, 28, 24), ['*c*'], 17), ((188, 148, 288, 24), ['Uyarı yayılır, bütün vücut tepki verir.'], 14), ((149, 178, 28, 24), ['*a*'], 17), ((188, 178, 288, 24), ['Baştaki sinir düğümleri uyarıyı değerlendirir.'], 14),
-    ((149, 208, 28, 24), ['*d*'], 17), ((188, 208, 288, 24), ['Düğümler kendi bölgesini yönetebilir.'], 14), ((149, 238, 28, 24), ['*b*'], 17), ((188, 238, 288, 24), ['Uyarı beyin ve omurilikte değerlendirilir.'], 14),
-    ((20, 296, 460, 30), ['*Hidra, planarya, çekirge, kurbağa*'], 17)],
-   'Basitten karmaşığa gidildikçe sinir hücreleri baş bölgesinde toplanır.'),
- S('11.1.6', '', ek(500, 325, ek2), 'ek', (0, 0, 500, 325), ['mesaj herkese gider', 'mesaj önce merkeze gelir'], ['uyan iki yönünü ve uymayan bir yönünü'], 'İki uyan yön VE bir uymayan yön!',
-   [((138, 116, 334, 62), ['*Merkez yok:* Hidrada uyarı, gruba giden mesaj gibi bütün vücuda yayılır.'], 15), ((138, 184, 334, 62), ['*Merkez var:* İnsanda uyarı beyin ve omurilikte değerlendirilir, ilgili organa iletilir.'], 15), ((138, 252, 334, 62), ['Bazı refleksler omurilikten yönetilir. Her mesaj beyindeki “merkezi” beklemez.'], 15)],
-   'Eşleştirmeyi açık yaz: merkez beyin, mesaj impuls.'),
  S('11.1.7', '', (A, 1, 1, 4), 1, (48, 163, 552, 420), ['Bilinçli davranışları', 'hapşırma, aksırma', 'denge'], ['beyin kısımlarının isimlerini'], 'II’ye yalnızca “omurilik” yazma!',
    [((92, 354, 450, 21), ['*Uç beyin* (beyin kabuğu)'], 16), ((92, 374, 450, 21), ['*Omurilik soğanı*'], 16), ((92, 393, 450, 21), ['*Beyincik*'], 16)],
    'Solunum ve hapşırma omurilik soğanı, denge beyinciktir.', sen=1),
@@ -161,4 +139,9 @@ YENI = [
    [((87, 158, 435, 169), ['*Tendon riski (K):* Kas hızla güçlenir ama tendon aynı hızda uyum sağlayamaz. Üzerindeki yük artar, zorlanma ve sakatlanma olabilir.', '*Eklem riski (L):* Eklem çevresindeki dokular kısalır, hareket alanı daralır, itme gücü düşer. Hareket azalınca eklem sıvısı kıkırdağı yeterince besleyemez, kıkırdak daha çabuk aşınır.'], 16)],
    'Gerekçesiz “sakatlanır” yazmak tam puan getirmez.', True),
 ]
-SORULAR = [q for k in CIKTI for q in YENI + SORULAR if q['kod'] == k[0]]      # her çıktıda önce yeni sorular
+# Yeni sorularla aynı şeyi sorduğu için çıkarılan eski sorular (çıktı, kökten bir parça); satırı silersen soru geri gelir
+CIKAN = {
+ ('11.1.7', 'beyin kısımlarının isimlerini'),   # uç beyin, beyincik, omurilik soğanı: 4.1 ile aynı
+ ('11.1.8', 'nöronlarının isimlerini'),   # duyu, ara, motor nöron: 5.1 ile aynı
+}
+SORULAR = [q for k in CIKTI for q in YENI + [q for q in SORULAR if (q['kod'], (q['kok'] or [''])[0]) not in CIKAN] if q['kod'] == k[0]]      # her çıktıda önce yeni sorular
