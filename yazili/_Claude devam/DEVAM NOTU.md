@@ -34,6 +34,7 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - 11. sınıfta canavar otu (oksin), Corti'nin sırası ve Taha'nın refleksi (omurilik) soruları. Gül reçeli sorusunda MEB çözümü "L, M, N ve R" derken puanlama satırında "beş durum" yazıyor; çözüm esas alındı.
 
 ## Teknik
+- YouTube bilgileri (.txt) ve kapak görselleri sınıf klasörlerinde; `python youtube.py 9 <YAZILI klasörü> <çıktı klasörü>` üretir. Video süresi değişirse bölüm damgaları için yeniden çalıştırılmalı.
 - 11 Soru 6'da (gül reçeli) öğretmenin verdiği Bilgi Kutusu var: icerik11.py'de `YENI[1]['bilgi']`. Başka soruya da aynı alanla kutu eklenir.
 - `video.py ... --yenile 16,17` yalnızca değişen sahneyi ve sonrakini üretir (_parca klasörü duruyorsa).
 - Her icerik dosyasında YENI listesi 2026-2027 2. yazılı sorularıdır; SORULAR en sonda öğrenme çıktısına göre birleştirilir.
