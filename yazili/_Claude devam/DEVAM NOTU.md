@@ -1,0 +1,31 @@
+# Devam notu (24.12.2026)
+
+Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md dosyasını oku ve kaldığın yerden devam et." YAZILI klasörünü de ekle; soru PDF'leri orada.
+
+## Biten işler
+- PDF adları düzenlendi. Soru - öğrenme çıktısı çizelgeleri ve senaryo dosyaları 9, 10, 11, 12 klasörlerinde.
+- 9, 10 ve 11. sınıf için eski biçimli "1. Dönem 2. Yazılı Hazırlık Sunumu" hazır (47, 53 ve 57 slayt).
+- 9. sınıfın yeni biçimli sunumu (29 slayt) ve videosu (yaklaşık 11 dakika) hazır: "Biyoloji 9 - 2026-2027 - 1. Dönem 2. Yazılı MEB Soruları (hareketli)", .pptx ve .mp4.
+
+## Kararlar (öğretmenin istekleri)
+- Yanıtlar ve içerik Türkçe olacak. Seslendirme olmayacak (videoda yalnızca kısa ses efektleri var).
+- Maskotlu kart biçimi ileride KENDİ örnek sorularımız için kullanılacak.
+- MEB örnek soruları yeniden yazılmayacak: PDF'den birebir ekran görüntüsü alınacak, cevap görüntünün üzerine yazılacak.
+- Videoda geçişler, işaretlemeler ve uyarılar hareketli ve eğlenceli olacak.
+- Bu hazırlık 9, 10 ve 11 için; 12 hariç. Sorular senaryodaki 1. dönem 2. yazılı çıktılarına göre seçiliyor.
+
+## Sıradaki iş
+1. Öğretmen 9. sınıfın yeni biçimini onaylasın ya da düzeltme istesin.
+2. Sonra 10 ve 11: icerik9.py örnek alınarak icerik10.py ve icerik11.py yazılacak (soru, cevap kaynağı d10.py ve d11.py; maskotlar "pil" ve "hormon"). Üreticiler hazır, maskotları çiziyor.
+
+## Öğretmenin bakması gereken cevaplar
+- 9. sınıfta "Önerilen cevap" yazan 10 soru: PDF'de resmî çözüm yok. "MEB çözümüne uygun" yazan 8 sorunun cevabı 2026-2027 PDF'indeki çözümden kısaltıldı.
+- 11. sınıf sunumunda soru 2 (canavar otu, oksin), 7 (Corti'nin sırası) ve 15 (Taha'nın refleksi, omurilik).
+- 10.1.8 ve 11.1.6 için MEB sorusu olmadığından ikişer ek soru yazıldı.
+
+## Teknik
+- Yeni biçim: icerik9.py (PDF konumları, işaretler, cevaplar), ortak.py, video.py, sunum.py.
+  - `python sunum.py 9 <YAZILI klasörü> cikti.pptx`
+  - `python video.py 9 <YAZILI klasörü> cikti.mp4` (`--kare` eklenirse yalnızca kontrol kareleri üretir)
+- Eski biçim: motor.py, d9/d10/d11.py, crop.py, montaj.py, goster.ps1.
+- Gerekenler: Python 3.12+, python-pptx, PyMuPDF, Pillow, numpy, ffmpeg. PowerPoint gerekmez. Yazı tipleri betikler/fontlar içinde (OFL lisanslı).
