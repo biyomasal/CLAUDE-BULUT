@@ -6,7 +6,7 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - PDF adları düzenlendi. Soru - öğrenme çıktısı çizelgeleri ve senaryo dosyaları 9, 10, 11, 12 klasörlerinde.
 - 9, 10 ve 11. sınıf için eski biçimli "1. Dönem 2. Yazılı Hazırlık Sunumu" hazır (47, 53 ve 57 slayt).
 - 9, 10 ve 11'in yeni biçimli sunumu ve videosu: "Biyoloji N - 2026-2027 - 1. Dönem 2. Yazılı MEB Soruları (hareketli)", .pptx ve .mp4.
-- MEB'in 2026-2027 1. dönem 2. yazılı PDF'leri (24.12.2026'da geldi) eklendi. Yeni sorular kendi öğrenme çıktısının başında. Toplam: 9'da 28, 10'da 27, 11'de 26 soru, hepsi MEB sorusu. Slayt: 45, 45, 46.
+- MEB'in 2026-2027 1. dönem 2. yazılı PDF'leri (24.12.2026'da geldi) eklendi. Yeni sorular kendi öğrenme çıktısının başında. Toplam: 9'da 28, 10'da 27, 11'de 26 soru, hepsi MEB sorusu. Slayt: 45, 45, 46. Video: 18, 17, 17 dakika.
 - YAZILI klasöründe bu PDF'lerin adı "Biyoloji N - 2026-2027 - 1. Dönem 2. Yazılı.pdf" olmalı.
 
 ## Kararlar (öğretmenin istekleri)
