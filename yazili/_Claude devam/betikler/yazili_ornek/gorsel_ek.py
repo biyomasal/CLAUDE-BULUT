@@ -27,7 +27,7 @@ def ok_(ax, a, b, **k): ax.annotate('', b, a, arrowprops=dict(arrowstyle='-|>', 
 @gor(11, 10, 1.9)
 def diz(f, ax, c, a):
     bos(ax, 20, 3.4)
-    for i, (n, t) in enumerate((('1', 'Kas iğciği\n(reseptör)'), ('2', ''), ('3', ''), ('4', ''), ('5', ''))):
+    for i, (n, t) in enumerate((('1', 'Kastaki\nreseptör'), ('2', ''), ('3', ''), ('4', ''), ('5', ''))):
         x = 2 + i * 4; kutu_(ax, x, 1.6, t or '?', 2.7, 1.5, a if not i else '#FFE08A', c, fs=10.5 if t else 15); ax.add_patch(Circle((x, 2.85), .38, fc=c, ec='none')); ax.text(x, 2.83, n, ha='center', va='center', color='white', weight='bold')
         if i: ok_(ax, (x - 2.6, 1.6), (x - 1.42, 1.6))
     ax.text(2, .35, 'Uyaran: kirişe vurma', ha='center', fontsize=10); ax.text(18, .35, 'Bacak öne kalkar.', ha='center', fontsize=10)

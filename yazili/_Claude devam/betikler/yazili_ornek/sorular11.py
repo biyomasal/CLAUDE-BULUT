@@ -56,7 +56,7 @@ SENARYO[1] = [
     [('Tablonun bir kısmını doğru doldurur. Her bölüm 1 puandır.', '1-7')]),
   P(7, 'Hekim çekiçle vurduğu hâlde bacak hareket etmezse hangi yapılarda sorun olabilir? Bu testin neden yapıldığını açıklayınız.', 4,
     'Sorun olabilecek en az iki yapıyı yazar, testin amacını açıklar. (Her yapı 2, amaç 3 puan)',
-    ['Kas iğciği (reseptör), duyu nöronu, omuriliğin ilgili bölümü, motor nöron ya da uyluk kasında sorun olabilir. (İkisi yeterlidir.)', 'Test, refleks yolundaki yapıların sağlıklı çalışıp çalışmadığını gösterir. Omurilik ve sinirlerdeki sorunların belirlenmesine yardımcı olur.'],
+    ['Kastaki reseptör, duyu nöronu, omuriliğin ilgili bölümü, motor nöron ya da uyluk kasında sorun olabilir. (İkisi yeterlidir.)', 'Test, refleks yolundaki yapıların sağlıklı çalışıp çalışmadığını gösterir. Omurilik ve sinirlerdeki sorunların belirlenmesine yardımcı olur.'],
     [('Yalnızca yapıları ya da yalnızca testin amacını yazar.', '2-4')])]),
  S('11.1.9', ['Bir voleybolcu, bloğa çıkmadan önce parmak uçlarında yükselir (1. durum), sonra topuklarını yere indirip ayaklarının ucunu yukarı kaldırır (2. durum). Bacağın alt bölümündeki iki kasın durumu aşağıda verilmiştir.',
    T([['Kas', '1. durum', '2. durum'], ['Baldır kası (arkada)', 'Kısalmış', 'Uzamış'], ['Kaval kemiğinin önündeki kas', 'Uzamış', 'Kısalmış']], [6.5, 4, 4])], [

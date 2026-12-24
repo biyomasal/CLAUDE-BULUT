@@ -36,6 +36,11 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
   - 11: sempatik-parasempatik ayrımı; beyin lobları; doğuştan/kazanılmış refleks ayrımı; göz uyumu ve kusurları; nörotransmitter; kas kasılmasının moleküler düzeyi; oksin/sitokinin oranı.
 - Betikler `betikler/yazili_ornek/`: sorular sorular9/10/11.py'de, görseller gorsel.py ve gorsel_ek.py'de. Üretim: `python gorsel.py`, sonra `bash uret.sh 9`. Sığmayan senaryoda SIKI ile cevap satırı daraltılır.
 
+## İkinci tarama (24.12.2026)
+- Senaryo çıktıları ve soru sayıları, kalan 75 MEB sorusu ve özgün 82 soru; 2026 programı ve MEB 2026-2027 ders kitaplarıyla (Fen Lisesi hariç) yeniden karşılaştırıldı. Soru soru kitap sayfaları: `yazili/Program ve ders kitabı kontrolü.pdf`.
+- Program dışı soru bulunmadı. Tek düzeltme: 11 Senaryo 1 Soru 5'te kitapta geçmeyen "kas iğciği" yerine "kastaki reseptör". Kâğıt, sunum ve video yenilendi.
+- MEB videolarında 5 çıktı adı ekrana sığsın diye kısa yazılıdır (10.1.6, 11.1.4, 11.1.5, 11.1.6, 11.1.9); YouTube metninde programdaki tam adları var (youtube.py, TAM).
+
 ## Sıradaki iş
 1. Öğretmen 12 yazılı örneğini inceleyecek (yanıtları Claude yazdı). Düzeltmeler sorular dosyalarında yapılıp yeniden üretilecek.
 2. YouTube metinleri ve kapaklar hazır: `Yazılı örnekleri/YouTube`, betik `python youtube_yazili.py 9 1 <çıktı klasörü>`. Kapakta ve açılışta "MEB sorularına benzer" yazar. Öğretmen ÖDSGM adının geçmemesini istedi.

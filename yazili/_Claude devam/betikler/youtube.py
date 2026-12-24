@@ -16,7 +16,8 @@ for s in L:
     if isinstance(s, v.Kartlar) and not s.no: bol.append((z, 'Sınavdan önce 60 saniye, kısa tekrar'))
     z += round(s.sure * v.FPS) / v.FPS
 assert all(b[0] - a[0] >= 10 for a, b in zip(bol, bol[1:])) and z - bol[-1][0] >= 10, 'bölüm 10 sn altında'
-kod = [(c[0], c[1]) for c in v.I.CIKTI]; no = 0
+TAM = {'10.1.6': 'İnsanda enerji eldesi için sindirim, emilim ve taşıma süreçlerinin gerekliliği ile ilgili bilimsel çıkarım yapabilme', '11.1.4': 'Bitkilerde yönelme hareketlerini gözlemleyebileceği deney yapabilme', '11.1.5': 'Duyu reseptörlerini ve duyu reseptörlerinin bulunduğu duyu organlarını sınıflandırabilme', '11.1.6': 'Hayvanlardaki sinir sistemi farklılıkları ile ilgili analojik akıl yürütebilme', '11.1.9': 'Harekete dayalı tepkinin oluşmasında iskelet, kas ve eklemlerin eş güdümlü çalışmasıyla ilgili eleştirel düşünebilme'}   # videoda kısaltılan adların programdaki tam hâli
+kod = [(c[0], TAM.get(c[0], c[1])) for c in v.I.CIKTI]; no = 0
 BAS = f'MEB ÖRNEK YAZILI SORULARI | {n} MEB Örnek Sorusu | {S}. Sınıf 1. Dönem 2. Yazılı'
 YED = [f'MEB ÖRNEK YAZILI SORULARI | {n} MEB Örnek Sorusu | {S}. Sınıf Biyoloji 1. Dönem 2. Yazılı', f'{S}. Sınıf Biyoloji 1. Dönem 2. Yazılı Soruları ve Cevapları | MEB Örnek Soruları 2026-2027', f'MEB’in {n} Örnek Sorusuyla {S}. Sınıf Biyoloji 2. Yazılıya Hazırlık']
 AC = f'''{S}. sınıf biyoloji 1. dönem 2. yazılıya MEB’in yayımladığı {n} örnek soruyla hazırlanıyoruz. Bu yılın (2026-2027) örnek soruları ile geçmiş yılların bu sınava uyan soruları tek videoda.
