@@ -176,9 +176,9 @@ SENARYO[3] = [
     'Yüzey gerilimini yazar, kohezyonla açıklar.',
     ['Yüzey gerilimi. Su molekülleri birbirini çeker (kohezyon). Yüzeydeki moleküller, üstlerinde su molekülü olmadığı için yanlara ve aşağıya doğru çekilir.', 'Bu çekim yüzeyde ince, esnek bir zar varmış gibi bir etki yaratır ve hafif ataşı taşır.'],
     [('Yüzey gerilimini yazar ancak nasıl oluştuğunu açıklamaz.', 4)]),
-  P(7, 'Deterjan eklenince ataşın neden battığını açıklayınız. Deterjanlı atık suların bir göle karışması su yüzeyinde yürüyen böcekleri nasıl etkiler? Çıkarımınızı yazınız.', 5,
-    'Deterjanın yüzey gerilimini düşürdüğünü açıklar, böceklerle ilgili çıkarım yapar.',
-    ['Deterjan, su molekülleri arasındaki çekimi zayıflatır ve yüzey gerilimini düşürür. Yüzey ataşı taşıyamaz, ataş batar.', 'Göldeki yüzey gerilimi de düşeceği için su yüzeyinde yürüyen böcekler batabilir. Bu böceklerle beslenen canlılar da bundan etkilenir.'],
+  P(7, 'Deterjan, su molekülleri arasındaki çekimi zayıflatır. Bu bilgiden yararlanarak ataşın neden battığını açıklayınız. Deterjanlı atık suların bir göle karışması su yüzeyinde yürüyen böcekleri nasıl etkiler? Çıkarımınızı yazınız.', 5,
+    'Çekimin zayıflamasını yüzey geriliminin azalmasıyla ilişkilendirir, böceklerle ilgili çıkarım yapar.',
+    ['Yüzey gerilimi, su moleküllerinin birbirini çekmesiyle oluşur. Bu çekim zayıflayınca yüzey gerilimi azalır. Yüzey ataşı taşıyamaz, ataş batar.', 'Göldeki yüzey gerilimi de düşeceği için su yüzeyinde yürüyen böcekler batabilir. Bu böceklerle beslenen canlılar da bundan etkilenir.'],
     [('Yalnızca ataşın batma nedenini ya da yalnızca böceklere etkisini açıklar.', 4)])]),
  S('9.1.5', ['Sürekli yorgunluk ve solgunluk şikâyetiyle sağlık kuruluşuna başvuran 15 yaşındaki Elif’in kan tahlili sonuçları aşağıda verilmiştir. Elif, uzun süredir et ve baklagil tüketmediğini belirtmiştir.',
    T([['', 'Referans aralığı', 'Elif’in değeri'], ['Kalsiyum (mg/dL)', '8,5 - 10,5', '9,4'], ['Demir (µg/dL)', '50 - 170', '24'], ['Potasyum (mEq/L)', '3,5 - 5,1', '4,2'], ['Magnezyum (mg/dL)', '1,7 - 2,4', '2,0'], ['Hemoglobin (g/dL)', '12 - 16', '9,1']], [5, 4.5, 4.5]), N('Referans aralıkları laboratuvara ve yaşa göre değişebilir.')], [

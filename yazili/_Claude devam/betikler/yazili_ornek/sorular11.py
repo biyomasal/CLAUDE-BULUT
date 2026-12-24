@@ -71,7 +71,7 @@ SENARYO[1] = [
  S('11.1.9', ['Yaşlı bireylerde görülen kemik erimesi (osteoporoz) ile ilgili bir seminerde şu bilgiler verilmiştir: Kemik dokusu sürekli yıkılır ve yeniden yapılır. İlerleyen yaşlarda yıkım, yapımdan fazla olur. Düzenli yürüyüş yapan, yeterli kalsiyum ve D vitamini alan bireylerde kemik kaybı daha yavaştır.'], [
   P(13, 'Semineri dinleyen iki kişinin iddiaları aşağıda verilmiştir. Her iddiayı değerlendiriniz ve gerekçenizi metinden bir dayanak göstererek yazınız.', ('iddia', ('Kemikler cansız yapılardır, erişkin bireylerde hiç değişmez.', 'Kasların düzenli çalışması yalnızca kasları değil, kemikleri de korur.')),
     'Birinci iddianın hatalı, ikinci iddianın doğru olduğunu belirler, gerekçesini metinden yazar. (Birinci iddia 7, ikinci iddia 6 puan)',
-    ['1. iddia bilimsel olarak hatalıdır. Kemik canlı bir dokudur; kemik hücreleri, kan damarları ve sinirler içerir. Metinde kemiğin sürekli yıkılıp yeniden yapıldığı belirtilmiştir.', '2. iddia bilimsel olarak doğrudur. Kaslar kasıldığında kemiğe kuvvet uygular, bu kuvvet kemik yapımını uyarır. Metinde düzenli yürüyüş yapanlarda kemik kaybının daha yavaş olduğu belirtilmiştir.'],
+    ['1. iddia bilimsel olarak hatalıdır. Kemik canlı bir dokudur; kemik hücreleri, kan damarları ve sinirler içerir. Metinde kemiğin sürekli yıkılıp yeniden yapıldığı belirtilmiştir.', '2. iddia bilimsel olarak doğrudur. Yürürken kaslar kasılarak kemikleri çeker, kas ve kemik birlikte çalışır. Metinde düzenli yürüyüş yapanlarda kemik kaybının daha yavaş olduğu belirtilmiştir.'],
     [('Bir iddiayı gerekçesi ve dayanağıyla doğru değerlendirir.', '6-7'), ('İki iddiayı da doğru değerlendirir ancak gerekçe yazmaz.', 4)])]),
 ]
 SENARYO[2] = [
@@ -172,14 +172,14 @@ SENARYO[3] = [
     'İki sistemi denetlediği yapı ve istemli olma yönünden karşılaştırır. (Her sistem 4 puan)',
     ['Otonom sinir sistemi ter bezleri, kalp kası ve düz kasları denetler. İsteğimiz dışında çalışır, bu yüzden terleme durdurulamaz.', 'Somatik sinir sistemi iskelet kaslarını denetler. Bacak kasları uç beyinden gelen emirle isteyerek hareket ettirilir ya da durdurulur.'],
     [('Yalnızca bir sistemi doğru açıklar.', 4)])]),
- S('11.1.9', ['Uzay istasyonunda altı ay kalan astronotların uyluk kemiği yoğunluğu ve baldır kası hacmi ölçülmüştür. Sonuçlar uçuş öncesindeki değer 100 kabul edilerek aşağıdaki temsilî grafikte verilmiştir. Uzay istasyonunda astronotlar yer çekiminin etkisini hissetmez, ayakta durmak ve yürümek için bacak kaslarını çok az kullanır.', R('astro', 11.5, 'Uzayda geçen sürede kemik yoğunluğu ve kas hacmi (temsilî veriler)')], [
-  P(9, 'Grafikteki değişimleri karşılaştırınız. Kemik ve kaslardaki bu kayıpların nedenini, iki yapının birbiriyle ilişkisini de belirterek açıklayınız.', 6,
+ S('11.1.9', ['Uzay istasyonunda altı ay kalan astronotların uyluk kemiği yoğunluğu ve baldır kası hacmi ölçülmüştür. Sonuçlar uçuş öncesindeki değer 100 kabul edilerek aşağıdaki temsilî grafikte verilmiştir. Uzay istasyonunda astronotlar yer çekiminin etkisini hissetmez, ayakta durmak ve yürümek için bacak kaslarını çok az kullanır. Kasların kemiğe uyguladığı kuvvet azaldığında kemik yoğunluğu da azalır.', R('astro', 11.5, 'Uzayda geçen sürede kemik yoğunluğu ve kas hacmi (temsilî veriler)')], [
+  P(9, 'Grafikteki değişimleri karşılaştırınız. Kemik ve kaslardaki bu kayıpların nedenini, metinden yararlanarak ve iki yapının ilişkisini belirterek açıklayınız.', 6,
     'Değişimleri verilerle karşılaştırır, nedeni ve kas-kemik ilişkisini açıklar. (Karşılaştırma 3, neden 3, ilişki 3 puan)',
-    ['Altı ay sonunda kemik yoğunluğu 100’den 91’e, kas hacmi 100’den 80’e düşmüştür. Kaslardaki kayıp daha fazladır.', 'Astronot vücut ağırlığını taşımadığı için bacak kasları az çalışır, kas lifleri incelir.', 'Kaslar kasıldıkça kemiği çeker, bu yük kemik yapımını uyarır. Kas az çalışınca kemiğe binen yük azalır, kemik yıkımı yapımını geçer.'],
+    ['Altı ay sonunda kemik yoğunluğu 100’den 91’e, kas hacmi 100’den 80’e düşmüştür. Kaslardaki kayıp daha fazladır.', 'Astronot vücut ağırlığını taşımadığı için bacak kasları az çalışır ve zayıflar.', 'Kaslar kasıldıkça bağlı oldukları kemiği çeker. Bacak kasları az çalışınca kemiğe uygulanan kuvvet azalır, kemik yoğunluğu da düşer.'],
     [('İstenenlerin bir kısmını doğru açıklar. Her biri 3 puandır.', '3-6')]),
   P(8, 'Bir öğrenci, “Astronotların kalsiyum içeren besinler alması yeterlidir, uzayda egzersiz yapmalarına gerek yoktur.” demektedir. Bu görüşü grafikteki verilerden ve hareket sisteminin çalışmasından yararlanarak değerlendiriniz.', 5,
     'Görüşün hatalı olduğunu belirtir, egzersizin gerekliliğini gerekçelendirir.',
-    ['Görüş hatalıdır. Kalsiyum kemik yapımı için gereklidir ancak kemiğin bu minerali yapısına katması için kasların kemiğe yük bindirmesi gerekir.', 'Kalsiyum almak kas hacmindeki %20’lik kaybı da önlemez. Dirençli egzersiz kasları çalıştırır, kemiğe yük bindirir ve eklemlerin hareket yeteneğini korur. Dünya’ya dönünce yürümek ve dengede durmak kolaylaşır.'],
+    ['Görüş hatalıdır. Kalsiyum kemiğin yapısı için gereklidir ancak tek başına yetmez. Metne göre kasların kemiğe uyguladığı kuvvet azalınca kemik yoğunluğu da azalır.', 'Kalsiyum almak kas hacmindeki %20’lik kaybı önlemez. Egzersiz kasları güçlendirir, kemiğe kuvvet uygulanmasını sağlar ve eklemlerin hareket yeteneğini korur. Dünya’ya dönünce yürümek ve dengede durmak kolaylaşır.'],
     [('Görüşün hatalı olduğunu belirtir ancak yalnızca kas ya da yalnızca kemik yönünden gerekçelendirir.', 5)])]),
 ]
 SENARYO[4] = [
@@ -265,10 +265,10 @@ SENARYO[5] = [
     'Uç beyni ve sol yarım küreyi belirtilerle gerekçelendirir. (Bölüm 4, yarım küre 3 puan)',
     ['Uç beyin zarar görmüştür. İstemli hareketler ve konuşma uç beyin tarafından denetlenir.', 'Zarar sol yarım kürededir. Hareketi sağlayan sinirlerin çoğu çapraz geçtiği için sol yarım küre vücudun sağ tarafını denetler. Hastanın sağ kolu ve sağ bacağı güçsüzleşmiştir.'],
     [('Yalnızca bölümü ya da yalnızca yarım küreyi gerekçesiyle yazar.', '3-4')]),
-  P(6, 'Beyin hücrelerinin, kan akışı birkaç dakika kesildiğinde ölmeye başlamasının nedenini açıklayınız. Bu durumun beyin damarı tıkanan kişilere yapılacak ilk müdahale için önemini yazınız.', 4,
-    'Oksijen ve glikoz ihtiyacını, hızlı müdahalenin önemini açıklar. (Her biri 3 puan)',
-    ['Beyin hücreleri çok enerji harcar, oksijen ve glikozu neredeyse hiç depolayamaz. Kan akışı kesilince ATP üretemez ve ölür.', 'Kişi hemen 112 aranarak hastaneye ulaştırılmalıdır. Damar ne kadar erken açılırsa o kadar az hücre ölür.'],
-    [('Yalnızca nedeni ya da yalnızca müdahalenin önemini yazar.', 3)])]),
+  P(6, 'Hastanın soluk alıp vermesinin ve kalp atışının düzenli olmasından yararlanarak omurilik soğanının durumuyla ilgili bir çıkarım yapınız. Omurilik soğanı zarar görseydi hastanın bundan nasıl etkileneceğini açıklayınız.', 4,
+    'Omurilik soğanının zarar görmediğini gerekçesiyle yazar, olası etkiyi açıklar. (Her biri 3 puan)',
+    ['Omurilik soğanı zarar görmemiştir. Solunum ve kalp atışı gibi yaşamsal olayları omurilik soğanı düzenler, hastada bu olaylar düzenlidir.', 'Zarar görseydi solunum ve dolaşım aksardı. Dokulara yeterli oksijen taşınamaz, hasta hayatını kaybedebilirdi.'],
+    [('Yalnızca omurilik soğanıyla ilgili çıkarımı ya da yalnızca olası etkiyi yazar.', 3)])]),
  S('11.1.7', ['Korku filmi izleyen Ege’nin yaşadığı bazı olaylar aşağıda verilmiştir.',
    ('roma', ('Kumandayı eline alıp sesi kısar.', 'Aniden çıkan sahnede kalbi hızla çarpar.', 'Avuçları terler.', 'Arkadaşına el sallar.', 'Film bittikten sonra kalp atışı yavaşlar.', 'Mısır yerken çiğneme hareketi yapar.'))], [
   P(12, 'Bu olayları somatik ve otonom sinir sisteminin denetlemesine göre sınıflandırınız. Sınıflandırırken kullandığınız ölçütü yazınız.', T([['Somatik sinir sistemi', 'Otonom sinir sistemi'], ['', '']], [8, 8], 1.8),
@@ -287,11 +287,11 @@ SENARYO[5] = [
  S('11.1.9', ['Kaval kemiği kırılan bir öğrencinin bacağı, diz üstünden ayak ucuna kadar altı hafta alçıda kalmıştır. Uyluk çevresi alçıdan önce, alçı çıkarıldığında ve egzersiz programından sonra ölçülmüştür.', R('alci', 10.5, 'Uyluk çevresinin değişimi (temsilî veriler)')], [
   P(7, 'Uyluk çevresindeki değişimleri verilerle belirterek nedenlerini açıklayınız.', 4,
     'Azalma ve artışı verilerle ve kasların çalışmasıyla açıklar. (Azalma 4, artış 3 puan)',
-    ['Altı hafta sonunda çevre 48 cm’den 43 cm’ye düşmüştür. Alçıda eklem hareket etmediği için kaslar çalışmamış, kas lifleri incelmiştir.', 'Egzersizden sonra 47 cm’ye çıkmıştır. Çalışan kas liflerinin protein miktarı ve kalınlığı artmıştır.'],
+    ['Altı hafta sonunda çevre 48 cm’den 43 cm’ye düşmüştür. Alçıda eklem hareket etmediği için kaslar çalışmamış ve zayıflamıştır.', 'Egzersizden sonra 47 cm’ye çıkmıştır. Düzenli kasılıp gevşeyen kaslar yeniden güçlenmiş ve kalınlaşmıştır.'],
     [('Yalnızca azalmayı ya da yalnızca artışı açıklar.', '3-4')]),
   P(6, 'Alçı çıkarıldığında kemik kaynamış olduğu hâlde öğrenci dizini tam bükememiştir. Bunun nedenini açıklayınız ve egzersizin eklem için önemini belirtiniz.', 4,
     'Eklem ve kas kaynaklı nedenleri yazar, egzersizin önemini açıklar. (Neden 3, önem 3 puan)',
-    ['Uzun süre hareketsiz kalan eklemde bağlar ve eklem kapsülü sertleşir, kaslar kısalıp zayıflar. Hareket açısı azalır.', 'Egzersiz eklem sıvısının dağılmasını ve kıkırdağın beslenmesini sağlar. Bağların esnekliği ve kasların gücü artar, eklem yeniden rahat hareket eder.'],
+    ['Uzun süre hareketsiz kalan bacakta kaslar zayıflar, diz ekleminin esnekliği azalır. Bu yüzden eklemin hareketi kısıtlanır.', 'Egzersiz kasları güçlendirir, eklemin esnekliğini ve hareket açıklığını artırır. Öğrenci dizini yeniden rahatça bükebilir.'],
     [('Yalnızca nedeni ya da yalnızca egzersizin önemini yazar.', 3)])]),
  S('11.1.9', ['Romatoid artrit, bağışıklık sisteminin eklemleri saran zara saldırdığı bir hastalıktır. Zar iltihaplanıp kalınlaşır, zamanla kıkırdak ve kemik zarar görür. Bu hastalığa yakalanan bir kişinin parmak eklemleri şişmiştir. Kişi sabahları elini yumruk yapamamaktadır. Komşusu, “Parmaklarını kaslar hareket ettirir. Kaslarında hastalık olmadığına göre sorun eklemlerinde olamaz.” demiştir.'], [
   P(13, 'Komşunun görüşünü eklem, kas ve kemiklerin hareketteki görevlerini belirterek değerlendiriniz. Hastalık ilerlediğinde kasların da neden zayıflayabileceğini açıklayınız.', 8,

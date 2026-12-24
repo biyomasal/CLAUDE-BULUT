@@ -40,6 +40,7 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - Senaryo çıktıları ve soru sayıları, kalan 75 MEB sorusu ve özgün 82 soru; 2026 programı ve MEB 2026-2027 ders kitaplarıyla (Fen Lisesi hariç) yeniden karşılaştırıldı. Soru soru kitap sayfaları: `yazili/Program ve ders kitabı kontrolü.pdf`.
 - Program dışı soru bulunmadı. Tek düzeltme: 11 Senaryo 1 Soru 5'te kitapta geçmeyen "kas iğciği" yerine "kastaki reseptör". Kâğıt, sunum ve video yenilendi.
 - MEB videolarında 5 çıktı adı ekrana sığsın diye kısa yazılıdır (10.1.6, 11.1.4, 11.1.5, 11.1.6, 11.1.9); YouTube metninde programdaki tam adları var (youtube.py, TAM).
+- Kural (öğretmen onayı): kitapta açıkça yazmayan bilgi cevapta istenmez; gerekiyorsa soru metninde verilir. Buna göre değişenler: 9 Sen. 3 S6.2, 10 Sen. 2 S4.2, 10 Sen. 3 S7.1, 11 Sen. 1 S7 (çözüm), 11 Sen. 3 S6, 11 Sen. 5 S4.2 ve S7. Hareketsizlik, kas ve kemik kaybı: 11 kitabı s. 98.
 
 ## Sıradaki iş
 1. Öğretmen 12 yazılı örneğini inceleyecek (yanıtları Claude yazdı). Düzeltmeler sorular dosyalarında yapılıp yeniden üretilecek.
