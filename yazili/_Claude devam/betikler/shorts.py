@@ -160,7 +160,7 @@ if __name__ == '__main__':
         for t0, ad in s.ses + ([(0, 'gec')] if i else []): e = efekt(ad); k = int((z + t0) * SR); a[k:k + len(e)] += e
         z += round(s.sure * FPS) / FPS
     a = np.clip(a[:n] * .9 + .13 * muzik(SURE, S0)[:n], -1, 1); w = wave.open(wv, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32000).astype('<i2').tobytes()); w.close()
-    P = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wv, '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '22', '-threads', '1', '-pix_fmt', 'yuv420p', '-g', '90', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', yol], stdin=subprocess.PIPE); onc = None
+    P = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wv, '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '22', '-threads', '1', '-pix_fmt', 'yuv420p', '-g', '90', '-af', 'volume=8dB,alimiter=limit=0.85:level=false', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', yol], stdin=subprocess.PIPE); onc = None
     for s in L:
         for k in range(round(s.sure * FPS)):
             t = k / FPS; im = s.ciz(t)
