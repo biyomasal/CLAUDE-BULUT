@@ -217,7 +217,8 @@ class Soru(Sahne):
         s.tu = t + .2; s.ses.append((s.tu, 'uyari')); s.anlar.append(s.tu - .1 if s.oku else s.tu + 1)
         if s.oku: s.sure = s.tu + 5.5; s.anlar = [s.sure - .1]; s.ts = s.tc = s.tb = 1e9; return
         s.ts = s.tu + 3.4; s.say = 5; s.ses += [(s.ts + j, 'tik') for j in range(5)]; s.anlar.append(s.ts + 2.3)
-        t = s.tc = s.ts + s.say + .3; s.ses.append((t - .3, 'ding'))
+        t = s.tc = s.tk = s.ts + s.say + .3; s.ses.append((t - .3, 'ding'))
+        if 'bilgi' in q: s.ses.append((t, 'pop')); t = s.tc = t + len(q['bilgi'][1].split()) / 3.6; s.anlar.append(t - .5)      # kutuyu okuma süresi
         for kt, md, en in q['cevap']:
             sz, L, ys, lh = yerlesim(kt, md, en, EL)
             for m, y in zip(L, ys):
@@ -228,7 +229,7 @@ class Soru(Sahne):
         random.seed(i); s.kon = [(random.uniform(-1, 1), random.uniform(-1.6, -.5), random.choice([SARI, YESIL, KIR, ANA]), random.uniform(8, 17), random.random() * 6) for _ in range(60)]
     def hazirla(s):
         K = s.q['kirp']; p = s.pg.get_pixmap(matrix=pymupdf.Matrix(s.s, s.s), clip=pymupdf.Rect(K), alpha=False)
-        s.kagit = Image.frombytes('RGB', (p.width, p.height), p.samples); d = ImageDraw.Draw(s.kagit); [d.rectangle(s.P(r), fill=BEYAZ) for r in numaralar(s.pg, K)]; s.x = PX0 + (PW - p.width) // 2; s.y = PY0 + (PH - p.height) // 2
+        s.kagit = Image.frombytes('RGB', (p.width, p.height), p.samples); d = ImageDraw.Draw(s.kagit); [d.rectangle(s.P(r), fill=BEYAZ) for r in numaralar(s.pg, K)]; s.x = PX0 + (0 if 'bilgi' in s.q else (PW - p.width) // 2); s.y = PY0 + (PH - p.height) // 2
         s.golge = kutu(p.width + 16, p.height + 16, 14, BEYAZ); s.tam = None
     def P(s, r): K = s.q['kirp']; return [(r[0] - K[0]) * s.s, (r[1] - K[1]) * s.s, (r[2] - K[0]) * s.s, (r[3] - K[1]) * s.s]
     def oge(s, im, o, u):
@@ -285,11 +286,14 @@ class Soru(Sahne):
                 im = balon(*a); u = max(0, zip_(pr(t, t0, .4))); sl = math.sin((t - t0) * 26) * 5 * max(0, 1 - (t - t0) / .9) if a[0] == 'Dikkat!' else math.sin(t * 2) * .7; yapis(b, im, cx, 760 - im.height / 2, u, sl)
         bal(1.0, s.tu, 'Oku!' if s.oku else 'İpucunu ara!', 'Metindeki önemli yerleri işaretliyorum.' if q['sari'] else 'Görseli ve soruyu dikkatle incele.', BEYAZ, KOYU)
         bal(s.tu, s.ts, 'Dikkat!', q['uyari'], SARI, DK); hal, zp = 'dusun', False
-        if s.ts <= t < s.tc - .3:
+        if s.ts <= t < s.tk - .3:
             sn = t - s.ts; R = 128 * max(.01, zip_(pr(t, s.ts, .4))) * (1 + .05 * max(0, 1 - (sn % 1) * 4)); c = KIR if sn > 3 else ANA; cy = 480
             d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=BEYAZ); d.arc((cx - R, cy - R, cx + R, cy + R), -90, -90 + 360 * (1 - sn / s.say), fill=c, width=24)
             yapis(b, yazi(str(s.say - int(sn)), 130, c, kal=800), cx, cy + 8, max(.01, R / 128)); yapis(b, yazi('Sıra sende!', 52, KOYU, kal=800), cx, 250, max(.01, zip_(pr(t, s.ts, .4))))
             yapis(b, yazi('Durdur, cevabını yaz.', 34, KOYU, kal=550), cx, 675)
+        if 'bilgi' in q:
+            bal(s.tk - .1, s.tc - .1, 'Oku!', 'Bilgi kutusu ilk alan için ipucu veriyor.', BEYAZ, KOYU)
+            if t >= s.tk: k = bilgi_kutusu(*q['bilgi'], PX0 + PW - s.x - s.kagit.width - 22); yapis(b, k, s.x + s.kagit.width + 22 + (k.width - 48) / 2, 560, max(0, zip_(pr(t, s.tk, .45), 1.1)))
         bal(s.tc - .1, s.tb, 'Cevap geliyor!', 'Kendi cevabınla karşılaştır.', BEYAZ, KOYU)
         if t >= s.tb:
             hal = 'mutlu'; zp = t < s.tb + 2.2; bal(s.tb, 1e9, 'Puanı kaçırma!', q['ipucu'], SARI, DK)
@@ -300,6 +304,10 @@ class Soru(Sahne):
                     X = cx + vx * 620 * a * .8; Y = 800 + vy * 760 * a + 620 * a * a; w = abs(math.cos(f + a * 9)) * r + 2; d.rectangle((X - w / 2, Y - r / 2, X + w / 2, Y + r / 2), fill=c)
         elif t >= s.tu and s.oku: hal = 'mutlu'
         m_ciz(b, t, cx, my, 250, hal, zp); return b
+@lru_cache(None)
+def bilgi_kutusu(bas, t, w):
+    a = yazi(bas, 38, DK, kal=800); y = yazi(t, 30, DK, w - 40, 500, ar=1.27); h = a.height + y.height + 40; k = kutu(w, h, 10, (220, 236, 250)).copy()
+    k.alpha_composite(a, (24 + (w - a.width) // 2, 40)); k.alpha_composite(y, (44, 40 + a.height + 4)); return k
 @lru_cache(None)
 def damga(t):
     y = yazi(t, 44, tuple(int(v * .62) for v in YESIL), kal=800, hiza='orta', ar=1.05); w, h = y.width + 60, y.height + 26; im = Image.new('RGBA', (w * 2, h * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -365,8 +373,9 @@ if __name__ == '__main__':
         for i, s in enumerate(L):
             for j, t in enumerate(s.anlar): s.ciz(t).resize((960, 540), Image.LANCZOS).save(f'{tmp}/{i:02d}_{j}.png')
         print(len(L), 'sahne', round(sum(s.sure for s in L) / 60, 1), 'dk'); sys.exit()
-    sira = sorted(range(len(L)), key=lambda i: -L[i].sure); f = [f'{tmp}/{i:02d}.mp4' for i in range(len(L))]
-    with ProcessPoolExecutor(os.cpu_count()) as ex: N = dict(ex.map(isle, [(i, f[i], 0) for i in sira]))
+    yen = [int(x) for x in sys.argv[sys.argv.index('--yenile') + 1].split(',')] if '--yenile' in sys.argv else range(len(L))      # --yenile 7,8: yalnız bu sahneler, kalanı _parca klasöründen
+    sira = sorted(yen, key=lambda i: -L[i].sure); f = [f'{tmp}/{i:02d}.mp4' for i in range(len(L))]
+    with ProcessPoolExecutor(os.cpu_count()) as ex: N = {i: round(s.sure * FPS) for i, s in enumerate(L)} | dict(ex.map(isle, [(i, f[i], 0) for i in sira]))
     sesyaz(L, [N[i] / FPS for i in range(len(L))], tmp + '/ses.wav'); open(tmp + '/liste.txt', 'w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in f))
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', tmp + '/liste.txt', '-i', tmp + '/ses.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-shortest', CIK], check=True)
     print('Bitti', CIK, round(sum(N.values()) / FPS / 60, 1), 'dk')

@@ -54,7 +54,7 @@ def soru(d, k, q):
     tt.left, tt.top, tt.width, tt.height = [Inches(v) for v in (.3, .16, 1.9, .64)]; tt.text_frame.paragraphs[0].runs[0].font.size = Pt(24); tt.text_frame.paragraphs[0].runs[0].font.color.theme_color = LT; tt.text_frame.paragraphs[0].alignment = A.CENTER
     tt._element.spPr.append(parse_xml(f'<a:prstGeom {PNS} prst="roundRect"><a:avLst><a:gd name="adj" fmla="val 50000"/></a:avLst></a:prstGeom>')); tt.fill.solid(); tt.fill.fore_color.theme_color = ANA
     d.sekil(s.shapes, M.ROUNDED_RECTANGLE, 11.85, .22, 1.2, .54, SARI, q['kod'], 18, DK, r=.27)
-    pg = sayfa(KOK, SIN, q['pdf']); K = q['kirp']; o = min(CW / (K[2] - K[0]), CH / (K[3] - K[1])); w, h = (K[2] - K[0]) * o, (K[3] - K[1]) * o; x0, y0 = CX + (CW - w) / 2, CY + (CH - h) / 2
+    pg = sayfa(KOK, SIN, q['pdf']); K = q['kirp']; o = min(CW / (K[2] - K[0]), CH / (K[3] - K[1])); w, h = (K[2] - K[0]) * o, (K[3] - K[1]) * o; x0, y0 = CX + (.05 if 'bilgi' in q else (CW - w) / 2), CY + (CH - h) / 2
     pt = o * 72                                  # PDF puntosu -> slayt puntosu
     kg = d.sekil(s.shapes, M.RECTANGLE, x0 - .05, y0 - .05, w + .1, h + .1, LT, ad='Kâğıt'); kg.line.color.theme_color = ANA; kg.line.width = Pt(1.25)
     im = pg.get_pixmap(dpi=300, clip=pymupdf.Rect(K), alpha=False); g = Image.frombytes('RGB', (im.width, im.height), im.samples); z = ImageDraw.Draw(g)
@@ -75,6 +75,10 @@ def soru(d, k, q):
             st = e._element.find(qn('p:style')); st is not None and e._element.remove(st)
     c.yeni(*isr)
     b = balon(d, s, 1.0, 1.9, 'Dikkat!', q['uyari'], SARI, DK); c.yeni((b.shape_id, 'zoom', 400), (b.shape_id, 'salla', 500))
+    if 'bilgi' in q:                             # kâğıdın yanındaki bilgi kutusu
+        bx = x0 + w + .2; bw = CX + CW - bx; e = d.sekil(s.shapes, M.RECTANGLE, bx, y0 + .3, bw, 5.0, LT, ad='Bilgi kutusu'); e.fill.solid(); e.fill.fore_color.rgb = RGBColor(220, 236, 250); e.line.color.rgb = RGBColor(120, 165, 210); e.line.width = Pt(1)
+        d.koy(e.text_frame, q['bilgi'][0], 18, DK, True, A.CENTER, V.MIDDLE, .12); f = e.text_frame; f.paragraphs[0].runs[0].font.italic = True; p = f.add_paragraph(); p.alignment = A.LEFT; r = p.add_run(); r.text = q['bilgi'][1]; r.font.size = Pt(15); r.font.italic = True; r.font.color.theme_color = DK
+        c.yeni((e.shape_id, 'sol', 500))
     for kt, md, en in q.get('cevap', ()):
         sz, L, ys, lh = yerlesim(kt, md, en, 'ComicRelief-Regular.ttf', 'ComicRelief-Bold.ttf', 1.3); fs = int(sz * pt * 2) / 2 - (.5 if lh < 16 else 0)
         for m, l, y in zip(md, L, ys):

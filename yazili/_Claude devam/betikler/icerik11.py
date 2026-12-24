@@ -139,6 +139,8 @@ YENI = [
    [((87, 158, 435, 169), ['*Tendon riski (K):* Kas hızla güçlenir ama tendon aynı hızda uyum sağlayamaz. Üzerindeki yük artar, zorlanma ve sakatlanma olabilir.', '*Eklem riski (L):* Eklem çevresindeki dokular kısalır, hareket alanı daralır, itme gücü düşer. Hareket azalınca eklem sıvısı kıkırdağı yeterince besleyemez, kıkırdak daha çabuk aşınır.'], 16)],
    'Gerekçesiz “sakatlanır” yazmak tam puan getirmez.', True),
 ]
+# Öğretmenin eklettiği bilgi kutusu (gül reçeli sorusu); süre bitince kâğıdın yanında açılır
+YENI[1]['bilgi'] = ('Bilgi Kutusu', 'Reseptörler epitel hücresi ya da nöron yapısındadır. Duyu epiteli yapısındaki reseptörler uyaranı önce algılar, sonra bu bilgiyi duyu nöronlarına aktarır. Dil ve kulakta bulunan reseptörler epitel yapıda, diğer duyu organlarında bulunan reseptörler nöron yapısındadır. Nöron yapısında olan reseptörler ise uyaranı hem doğrudan algılar, hem de merkezî sinir sistemine iletir.')
 # Yeni sorularla aynı şeyi sorduğu için çıkarılan eski sorular (çıktı, kökten bir parça); satırı silersen soru geri gelir
 CIKAN = {
  ('11.1.7', 'beyin kısımlarının isimlerini'),   # uç beyin, beyincik, omurilik soğanı: 4.1 ile aynı
