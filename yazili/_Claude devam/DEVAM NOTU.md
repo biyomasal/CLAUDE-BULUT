@@ -26,6 +26,9 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - MEB sorularına paralel, özgün 82 soruyla 12 yazılı örneği hazırlandı: 9 (4 senaryo, 27 soru), 10 (3 senaryo, 19 soru), 11 (5 senaryo, 36 soru). Dosyalar `yazili/<sınıf>/Yazılı örnekleri/` içinde Word ve PDF.
 - Her dosyada: soru kâğıdı (ilk 4 sayfa), öğrenme çıktısı ve puanlama tablosu, çözümler (tam, kısmi, sıfır puan). Soru sayıları MEB senaryo tablosuna uyar, puan toplamı 100. MEB adı ve logosu kullanılmaz, "MEB yayını değildir" notu var.
 - Kural (öğretmen uyarısı): 1.1 ve 1.2 aynı bağlama dayanmalı; alt soruda yeni konu açılmaz (ör. çocuk felci bağlamında insülin sorulmaz).
+- Kazanım denetimi yapıldı: soru sayıları MEB senaryo tablosuyla aynı; içerik resmî programla (tymm.meb.gov.tr, Biyoloji Dersi Öğretim Programı PDF) karşılaştırıldı, 18 soru düzeltildi. Yeni soruda şunlar SORULMAZ:
+  - 10: sindirim enzimi ve hormon adları; sindirim ürünlerinin kan ve lenf yolu; kemosentez tepkimeleri; fotosistem, C4/CAM; ATP sentez yolları.
+  - 11: sempatik-parasempatik ayrımı; beyin lobları; doğuştan/kazanılmış refleks ayrımı; göz uyumu ve kusurları; nörotransmitter; kas kasılmasının moleküler düzeyi; oksin/sitokinin oranı.
 - Betikler `betikler/yazili_ornek/`: sorular sorular9/10/11.py'de, görseller gorsel.py ve gorsel_ek.py'de. Üretim: `python gorsel.py`, sonra `bash uret.sh 9`. Sığmayan senaryoda SIKI ile cevap satırı daraltılır.
 
 ## Sıradaki iş

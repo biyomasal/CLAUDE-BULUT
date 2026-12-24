@@ -42,7 +42,7 @@ def kolop(f, ax, c, a):
         ax.add_patch(Rectangle((x - 1.1, 1.25), 2.2, .4, fc='#8A5A33', ec='none')); [ok_(ax, (x + 2.9, y), (x + 1.95, y)) for y in (3.6, 4.2, 4.8)]; ax.text(x + 2.45, 5.15, 'Işık', ha='center', fontsize=10, color='#8A6100', weight='bold')
         ax.text(x + .3, 6.95, f'{i + 1}. düzenek', ha='center', va='top', weight='bold', color=c); ax.text(x + .3, 6.35, t, ha='center', va='top', fontsize=10, linespacing=1.05); ax.text(x + .3, .35, f'Sonuç: {s}', ha='center', weight='bold')
 @gor(11, 6.6, 3)
-def ucbeyin(f, ax, c, a): cubuk(ax, ['Balık', 'Kurbağa', 'Sürüngen', 'Kuş', 'Memeli'], [18, 25, 33, 55, 70], [a, a, a, a, c], '%'); ax.set_ylabel('Uç beynin payı (%)'); ax.set_ylim(0, 82); izgara(ax)
+def ucbeyin(f, ax, c, a): cubuk(ax, ['Balık', 'Sürüngen', 'Kuş', 'Memeli'], [18, 33, 55, 70], [a, a, a, c], '%'); ax.set_ylabel('Uç beynin payı (%)'); ax.set_ylim(0, 82); izgara(ax)
 @gor(11, 6.6, 3.3)
 def zar(f, ax, c, a):
     bos(ax, 13, 6.4)
@@ -50,17 +50,18 @@ def zar(f, ax, c, a):
         ax.add_patch(Rectangle((.4, y), 8, h, fc=fc, ec='#555', lw=.8)); ax.plot([8.4, 9.3], [y + h / 2] * 2, color='#444', lw=1); ax.text(9.45, y + h / 2, t, va='center', weight='bold')
 @gor(11, 6.6, 3)
 def ikinokta(f, ax, c, a): cubuk(ax, ['Parmak ucu', 'Avuç içi', 'Ön kol', 'Sırt'], [2, 10, 35, 40], [c, a, a, a]); ax.set_ylabel('En kısa uzaklık (mm)'); ax.set_ylim(0, 47); izgara(ax)
-@gor(11, 6.8, 3)
-def kalp(f, ax, c, a): cubuk(ax, ['İlaç yok', 'Parasempatik\netki engellendi', 'Sempatik\netki engellendi'], [72, 104, 62], [a, c, c], w=.5); ax.set_ylabel('Kalp atışı (dakikada)'); ax.set_ylim(0, 122); izgara(ax)
+@gor(11, 6.8, 3.1)
+def soluk(f, ax, c, a):
+    ax.axvspan(5, 15, color=a, alpha=.45, lw=0); ax.text(10, 43.5, 'Koşu', ha='center', weight='bold'); cizgi(ax, [0, 5, 10, 15, 20, 25], [15, 15, 32, 38, 22, 16], c); ax.set_ylim(0, 48); ax.set_xlabel('Süre (dakika)'); ax.set_ylabel('Soluk sayısı (dakikada)'); izgara(ax)
 @gor(11, 7, 3.2)
 def astro(f, ax, c, a):
     x = [0, 2, 4, 6]; cizgi(ax, x, [100, 97, 94, 91], c, label='Uyluk kemiği yoğunluğu'); ax.plot(x, [100, 92, 85, 80], '--s', color='#D98200', lw=2.2, label='Baldır kası hacmi'); [ax.annotate(str(v), (p, v), (0, -16), textcoords='offset points', ha='center', fontsize=10, weight='bold', color='#9A5C00') for p, v in zip(x, (100, 92, 85, 80)) if p]
     ax.set_ylim(70, 112); ax.set_xticks(x); ax.set_xlabel('Uzayda geçen süre (ay)'); ax.set_ylabel('Değer (uçuş öncesi = 100)'); izgara(ax); ax.legend(frameon=False, loc='upper right', ncol=2)
-@gor(11, 9, 3.6)
+@gor(11, 9, 2.9)
 def sinirsema(f, ax, c, a):
-    bos(ax, 20, 8); g = '#FFE08A'
-    for q in ((10, 7.3, 'Sinir sistemi', 4.4, c, 'white'), (4.4, 5.3, 'Merkezî sinir sistemi', 5.4, a, Y), (14.2, 5.3, 'Çevresel sinir sistemi', 5.6, a, Y), (2.4, 3.3, 'Beyin', 2.8, 'white', Y), (6.4, 3.3, 'K', 2.8, g, Y), (11.4, 3.3, 'L', 2.8, g, Y), (16.9, 3.3, 'M', 2.8, g, Y), (14.7, 1, 'Sempatik\nsinirler', 3.2, 'white', Y), (18.5, 1, 'N', 2.4, g, Y)): kutu_(ax, q[0], q[1], q[2], q[3], 1.05 if '\n' not in q[2] else 1.3, q[4], c, q[5])
-    for p in (((9, 6.75), (5, 5.87)), ((11, 6.75), (13.6, 5.87)), ((3.8, 4.75), (2.7, 3.87)), ((5, 4.75), (6.1, 3.87)), ((13.6, 4.75), (11.8, 3.87)), ((14.9, 4.75), (16.5, 3.87)), ((16.4, 2.75), (15.1, 1.7)), ((17.4, 2.75), (18.3, 1.57))): ok_(ax, *p)
+    bos(ax, 20, 6.2); g = '#FFE08A'
+    for q in ((10, 5.4, 'Sinir sistemi', 4.4, c, 'white'), (5, 3.2, 'Merkezî sinir sistemi', 5.4, a, Y), (15, 3.2, 'Çevresel sinir sistemi', 5.6, a, Y), (2.8, .9, 'Beyin', 3, 'white', Y), (7.2, .9, 'K', 3, g, Y), (12.8, .9, 'L', 3, g, Y), (17.2, .9, 'M', 3, g, Y)): kutu_(ax, q[0], q[1], q[2], q[3], 1.1, q[4], c, q[5])
+    for p in (((9, 4.8), (5.6, 3.8)), ((11, 4.8), (14.4, 3.8)), ((4.4, 2.6), (3.1, 1.5)), ((5.6, 2.6), (6.9, 1.5)), ((14.4, 2.6), (13.1, 1.5)), ((15.6, 2.6), (16.9, 1.5))): ok_(ax, *p)
 @gor(11, 8.2, 2.4)
 def tepki(f, ax, c, a):
     ad = ['Işığın rengine göre\nfarklı düğmeye basma', 'Işık yanınca\ndüğmeye basma', 'Diz kapağı\nrefleksi']; v = [420, 230, 40]; b = ax.barh(ad, v, color=[a, a, c], height=.6, edgecolor='#444', lw=.6); [ax.text(k + 5, i, str(k), va='center', weight='bold') for i, k in enumerate(v)]; ax.set_xlabel('Süre (milisaniye)'); ax.set_xlim(0, 480); ax.grid(axis='x', color='#ddd'); ax.set_axisbelow(True)
