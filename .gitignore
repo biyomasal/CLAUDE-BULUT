@@ -1,1 +1,3 @@
 reels/*.zip
+
+__pycache__/
