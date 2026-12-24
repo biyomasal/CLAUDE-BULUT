@@ -26,7 +26,7 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 
 ## Öğretmenin bakması gereken cevaplar
 - "MEB çözümüne uygun" yazan cevaplar 2026-2027 çözümlerinden kısaltıldı. "Önerilen cevap" yazan 28 cevabı Claude yazdı.
-  - Bunların 20'sinin MEB çözümü YouTube videosu olarak VAR (PDF'teki "Soru çözümlerine ulaşmak" karekodu). Henüz karşılaştırılmadı, oturumdan YouTube'a erişilemiyor.
+  - Bunların 20'sinin MEB çözümü YouTube videosu olarak VAR (PDF'teki "Soru çözümlerine ulaşmak" karekodu). Karşılaştırılmadı: YouTube bot doğrulaması istiyor, MEB sitesinde yazılı çözüm yok. Öğretmen cevapların "Önerilen cevap" etiketiyle böyle kalmasını istedi (24.12.2026).
   - 9: Soru 3, 17, 28 https://youtu.be/vBS-KIQU22A ; Soru 4 https://youtu.be/jaMJQHDSIjk
   - 10: Soru 6, 7, 24, 25, 26 https://youtu.be/rIv3IgM7Zjg ; Soru 16, 17, 18 https://youtu.be/NzUaH2Yi_Sw ; Soru 19 https://youtu.be/7zAW4dL8o8I ; Soru 27 https://youtu.be/9GEWnbX0JDc
   - 11: Soru 2 https://youtu.be/FwYCoEsP6eA ; Soru 9, 20 https://youtu.be/eT_bAeI8tR4 ; Soru 24, 25, 26 https://youtu.be/NzUaH2Yi_Sw
