@@ -9,6 +9,7 @@ from docx.oxml import OxmlElement as OE
 S = int(sys.argv[1]); CIK = sys.argv[2]; I = importlib.import_module(f'sorular{S}')
 ANA, ORTA, ACIK = {9: ('4B2A9A', '7B52D3', 'EEE9FB'), 10: ('0F5C40', '1F8F66', 'E4F4EC'), 11: ('8A1A51', 'C2417F', 'FBE8F1')}[S]
 GEN = 17.4
+ADRES = [('biyolojirehberi.com', 'https://biyolojirehberi.com'), ('YouTube: @BiyoRehber', 'https://www.youtube.com/@BiyoRehber'), ('Instagram: @biyolojininrehberi', 'https://www.instagram.com/biyolojininrehberi/')]
 def ek(p, ad, **a):
     e = OE(ad); [e.set(qn('w:' + k), str(v)) for k, v in a.items()]; p.append(e); return e
 def boya(h, renk): ek(h._tc.get_or_add_tcPr(), 'w:shd', val='clear', color='auto', fill=renk)
@@ -30,11 +31,19 @@ class Belge:
             h = d.styles[ad]; h.font.name = 'Arial'; h.font.size = Pt(pt); h.font.bold = True; h.font.color.rgb = RGBColor.from_string(ANA); f = h.element.rPr.rFonts; [f.attrib.pop(k) for k in list(f.attrib) if 'heme' in k]; f.set(qn('w:hAnsi'), 'Arial'); f.set(qn('w:ascii'), 'Arial'); h.paragraph_format.space_before = Pt(10); h.paragraph_format.space_after = Pt(5); h.paragraph_format.keep_with_next = True
         d.core_properties.title = f'{S}. Sınıf Biyoloji 1. Dönem 2. Yazılı Örneği, Senaryo {n}'; d.core_properties.author = ''; d.core_properties.comments = ''
         p = b.header.paragraphs[0]; s.sag(p, f'BİYOLOJİ - {S}. SINIF', f'YAZILI ÖRNEĞİ - SENARYO {n} (1. DÖNEM - 2. YAZILI)'); s.cizgi(p, 'bottom')
-        for fo in (b.footer, b.first_page_footer): p = fo.paragraphs[0]; s.sag(p, f'2026-2027 / Senaryo {n}', ''); s.sayfano(p); s.cizgi(p, 'top')
+        for fo in (b.footer, b.first_page_footer): p = fo.paragraphs[0]; s.sag(p, f'2026-2027 / Senaryo {n}', ''); s.adres(p, fo.part); s.sayfano(p); s.cizgi(p, 'top')
     def cizgi(s, p, yon): ek(ek(p._p.get_or_add_pPr(), 'w:pBdr'), 'w:' + yon, val='single', sz=8, space=3, color=ORTA)
     def sag(s, p, a, b):
         p.paragraph_format.tab_stops.clear_all(); p.style = s.d.styles['Normal']; p.paragraph_format.tab_stops.add_tab_stop(Cm(GEN), TB.RIGHT)
         r = p.add_run(a + '\t' + b); r.font.size = Pt(8.5); r.bold = True; r.font.color.rgb = RGBColor.from_string(ANA)
+    def adres(s, p, part):
+        """altlığın ortasına site ve sosyal medya bağlantıları"""
+        p.paragraph_format.tab_stops.add_tab_stop(Cm(9.9), TB.CENTER)
+        for i, (y, u) in enumerate(ADRES):
+            if i: r = p.add_run('   |   '); r.font.size = Pt(8.5); r.font.color.rgb = RGBColor.from_string('8A8A8A')
+            h = ek(p._p, 'w:hyperlink'); h.set(qn('r:id'), part.relate_to(u, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink', is_external=True))
+            r = p.add_run(y); r.font.size = Pt(8.5); r.bold = True; r.font.color.rgb = RGBColor.from_string(ANA); h.append(r._r)
+        p.add_run('\t')
     def sayfano(s, p):
         r = p.add_run(); r.font.size = Pt(9); r.bold = True
         for t in ('begin', None, 'end'):

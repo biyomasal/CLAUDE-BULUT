@@ -33,7 +33,13 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 
 ## Sıradaki iş
 1. Öğretmen 12 yazılı örneğini inceleyecek (yanıtları Claude yazdı). Düzeltmeler sorular dosyalarında yapılıp yeniden üretilecek.
-2. Onaydan sonra istenirse bu sorulardan maskotlu kart biçiminde sunum ya da video.
+2. İstenirse 12 video için YouTube başlık, açıklama, etiket ve kapak.
+
+## Kendi yazılılarımızın sunum PDF'i ve videosu
+- Her senaryo için: yazılı kâğıdı (docx, pdf), sunum PDF'i ("(sunum).pdf") ve yaklaşık 8 dakikalık maskotlu kart videosu (yalnızca efekt sesi).
+- Videolar depoda YOK (toplam yaklaşık 300 MB), öğretmene sohbetten gönderildi. Yeniden üretim, betikler klasöründe: `bash video_yazili_hepsi.sh` (hepsi yaklaşık 50 dk), `bash video_yazili_hepsi.sh pdf` (sunum PDF'leri), tek video `python video_yazili.py 9 1 cikti.mp4` (`--kare` kontrol kareleri, `--pdf` sunum).
+- İçerik doğrudan yazili_ornek/sorular*.py'den okunur; soru değişirse kâğıt, sunum ve video birlikte yeniden üretilmeli.
+- Site ve hesaplar (kâğıt altlığı, sunum, video): biyolojirehberi.com, YouTube @BiyoRehber, Instagram @biyolojininrehberi.
 
 ## Öğretmenin bakması gereken cevaplar
 - "MEB çözümüne uygun" yazan cevaplar 2026-2027 çözümlerinden kısaltıldı. "Önerilen cevap" yazan 28 cevabı Claude yazdı.
