@@ -114,8 +114,8 @@ SORULAR = [
    'Örneği “su molekülleri birbirini çektiği için” diye açıkla.'),
  S('9.1.5', 'Kış hazırlığı: kuru patlıcan', (A, 1, 2, 4), 1, (48, 188, 552, 364),
    ['sebzeleri kurutmuş', 'uzun süre bozulmadan saklamıştır'], ['kalmasını sağlayan olayı açıklayınız'], 'Kurutunca sebzeden ne eksildi?',
-   [((72, 247, 470, 115), ['*Kurutmayla sebzelerdeki su miktarı azalır.*', 'Enzimler yeterli su olmadan çalışamaz, tepkimeler yavaşlar.', 'Bakteri ve küfler de susuz ortamda çoğalamaz. Bozulma gecikir.'], 15)],
-   'Zincir şöyle: su azalır, enzimler yavaşlar, mikroorganizmalar çoğalamaz.', sen=1),
+   [((72, 247, 470, 115), ['*Kurutmayla sebzelerdeki su miktarı azalır.*', 'Canlılarda yaşamsal tepkimeler sulu ortamda gerçekleşir.', 'Bakteri ve küfler yeterli su olmadan çoğalamaz. Bozulma gecikir.'], 15)],
+   'Zincir şöyle: su azalır, mikroorganizmalar çoğalamaz, bozulma gecikir.', sen=1),
 ]
 
 # 2026-2027, 1. dönem 2. yazılı PDF'i (çözümleri aynı PDF'te)

@@ -11,7 +11,7 @@ CIKTI = [
     ('10.1.8', 'Farklı besin gruplarından enerji eldesi süreçlerini karşılaştırabilme', [2, 1, 1]),
     ('10.1.9', 'Fermantasyon ile ilgili deney yapabilme', [0, 1, 1])]
 SENARYO_NOT = '10.1.5, 10.1.6 ve 10.1.8 her senaryoda var. En çok soru 10.1.5 ve 10.1.6’dan geliyor.'
-ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 27 örnek soru\n6 öğrenme çıktısı'
+ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 23 örnek soru\n6 öğrenme çıktısı'
 TEKRAR = [('10.1.1', 'ATP yoksa bölünme, aktif taşıma ve sentez durur.'), ('10.1.3', 'Kabarcık oksijendir, kaynağı sudur.'),
           ('10.1.5', 'Otçul: uzun bağırsak. Etçil: kısa bağırsak.'), ('10.1.6', 'Safra yağları küçük damlalara ayırır, enzim değildir.'),
           ('10.1.8', 'Yağ asidi solunuma asetil-CoA’dan katılır.'), ('10.1.9', 'Hamurda CO₂ çıkar, yoğurtta çıkmaz.')]
@@ -134,5 +134,10 @@ YENI = [
 CIKAN = {
  ('10.1.5', 'kartta kullanılan ölçütleri'),   # diş, mide, bağırsak ölçütü: 2.1 ve 2.2 ile aynı
  ('10.1.5', 'besin kaynaklarını ve sindirim özelliklerini'),   # otçul, etçil, hepçil: 2.2 ile aynı
+ # Program dışı (eski 11. sınıf sınavlarından). 10.1.6: "enzim ve hormonlar verilmez, kan ve lenfte izlediği yollara değinilmez"; ders kitabı s. 50-53'te de yok
+ ('10.1.6', 'Vater kabarcığında'),   # Vater kabarcığı ve pankreas enzimlerinin adları
+ ('10.1.6', 'görev alan organları ve enzimlerini'),   # pepsin, tripsin, peptidaz
+ ('10.1.6', 'uygun cevapları yazınız'),   # gastrin, sekretin, kolesistokinin
+ ('10.1.6', 'görev alan enzimlerin işlevlerini'),   # amilaz, maltaz ve glikozun dolaşımda izlediği yol
 }
 SORULAR = [q for k in CIKTI for q in YENI + [q for q in SORULAR if (q['kod'], (q['kok'] or [''])[0]) not in CIKAN] if q['kod'] == k[0]]      # her çıktıda önce yeni sorular

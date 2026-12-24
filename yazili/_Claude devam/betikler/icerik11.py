@@ -13,10 +13,10 @@ CIKTI = [
     ('11.1.8', 'Refleks olayını yorumlayabilme', [1, 1, 0, 1, 1]),
     ('11.1.9', 'İskelet, kas ve eklemlerin eş güdümüyle ilgili eleştirel düşünebilme', [2, 2, 1, 2, 2])]
 SENARYO_NOT = '11.1.5, 11.1.6, 11.1.7 ve 11.1.9 her senaryoda var. En çok soru 11.1.9 ve 11.1.7’den geliyor.'
-ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 26 örnek soru\n8 öğrenme çıktısı'
+ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 24 örnek soru\n8 öğrenme çıktısı'
 TEKRAR = [('11.1.2 ve 11.1.4', 'Oksin gölgede birikir, gövde ışığa eğilir.'), ('11.1.3', 'Yön varsa tropizma, yoksa nasti.'),
-          ('11.1.5', 'Yakına bakınca kas kasılır, mercek kalınlaşır.'), ('11.1.6', 'Sölenterde merkez yok, omurgalıda beyin var.'),
-          ('11.1.7 ve 11.1.8', 'Duyu, ara, motor. Miyelin hızlandırır.'), ('11.1.9', 'Biceps kasılırsa triceps gevşer.')]
+          ('11.1.5', 'Koku ve tat kemoreseptör, ışık fotoreseptör.'), ('11.1.6', 'Sölenterde merkez yok, omurgalıda beyin var.'),
+          ('11.1.7 ve 11.1.8', 'Duyu, ara, motor. Miyelin hızlandırır.'), ('11.1.9', 'Bükücü kas kasılırsa açıcı kas gevşer.')]
 KAPANIS = ('Tüm soruları tamamladın!', 'Zorlandığın soruları işaretle,\nyarın yalnızca onlara dön.\nSınavda başarılar!')
 p2, p3, p4, p5, p6, p7 = [(C, 1, 1, i) for i in range(2, 8)]
 duzenek = lambda x, y, o: (p5, (59, 350, 541, 518), (x, y), o)      # Went düzeneğinin alt yarısı
@@ -76,7 +76,7 @@ SORULAR = [
    [((293, 425, 250, 20), ['*Oynamaz eklem* (kafatası)'], 16), ((312, 504, 232, 20), ['*Yarı oynar eklem* (omurga)'], 16), ((303, 575, 240, 20), ['*Oynar eklem* (diz)'], 16)],
    'Omuz, dirsek ve parmaklar da oynar eklemdir.', sen=2),
  S('11.1.9', '', (A, 1, 2, 19), 7, (48, 160, 552, 316), [], ['bir örnek vererek çalışma prensibini'], 'Örnek VE çalışma prensibi isteniyor!',
-   [((72, 182, 470, 130), ['*Örnek:* Kolun ön yüzündeki biceps ile arka yüzündeki triceps', '*Kol bükülürken* biceps kasılır, triceps gevşer.', '*Kol açılırken* triceps kasılır, biceps gevşer.', '*Prensip:* Biri kasılırken diğeri gevşer, yani zıt çalışırlar.'], 16)],
+   [((72, 182, 470, 130), ['*Örnek:* Kolun ön yüzündeki bükücü kas ile arka yüzündeki açıcı kas', '*Kol bükülürken* bükücü kas kasılır, açıcı kas gevşer.', '*Kol açılırken* açıcı kas kasılır, bükücü kas gevşer.', '*Prensip:* Biri kasılırken diğeri gevşer, yani zıt çalışırlar.'], 16)],
    'Aynı yönde çalışan kaslara ise sinerjist denir. İkisini karıştırma.', sen=3),
  S('11.1.9', '', (A, 1, 2, 7), 7, (48, 456, 552, 592), [], ['tablodaki özellikler bakımından karşılaştırarak'], 'Kalp kası bantlıdır ama istemsiz çalışır!',
    [((x, y, 100, 15), ['*' + t + '*' if v else t], 11.5) for y, r in ((510.5, ('Silindirik, dallı', 'Uzun, silindirik', 'Mekik')), (526, ('1 ya da 2', 'Çok', '1')), (541, ('Var', 'Var', 'Yok')), (556.5, ('İstemsiz, ritmik', 'İstemli, hızlı', 'İstemsiz, yavaş')), (572, ('Otonom', 'Somatik', 'Otonom'))) for x, t, v in zip((233, 338, 442), r, (r[0] in ('Var', 'İstemsiz, ritmik'), 0, 0))],
@@ -145,5 +145,8 @@ YENI[1]['bilgi'] = ('Bilgi Kutusu', 'Reseptörler epitel hücresi ya da nöron y
 CIKAN = {
  ('11.1.7', 'beyin kısımlarının isimlerini'),   # uç beyin, beyincik, omurilik soğanı: 4.1 ile aynı
  ('11.1.8', 'nöronlarının isimlerini'),   # duyu, ara, motor nöron: 5.1 ile aynı
+ # Program dışı. 11.1.5: "göz uyumu ve görme kusurları verilmez", nörotransmitter çeşitlerine değinilmez
+ ('11.1.5', 'hangi durumlarda ve nasıl'),   # göz merceğinin uyumu
+ ('11.1.7', 'hangi nöron çeşidini etkiler'),   # asetilkolin (ders kitabında yalnızca sözlükte)
 }
 SORULAR = [q for k in CIKTI for q in YENI + [q for q in SORULAR if (q['kod'], (q['kok'] or [''])[0]) not in CIKAN] if q['kod'] == k[0]]      # her çıktıda önce yeni sorular

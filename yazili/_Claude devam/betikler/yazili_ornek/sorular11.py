@@ -13,7 +13,7 @@ SENARYO[1] = [
    ('roma', ('Küstüm otunun yaprakçıklarına herhangi bir yönden dokunulduğunda yaprakçıklar kapandı.', 'Pencere önündeki saksı bitkisinin gövdesi ışığın geldiği yöne doğru eğildi.', 'Yatık duran bir saksıdaki bitkinin kökü yer çekimi yönünde aşağıya doğru büyüdü.', 'Akşamsefasının çiçekleri akşam karanlık olunca açıldı.', 'Asmanın sülükleri, değdiği desteğe sarıldı.'))], [
   P(10, 'Bu olayları etkili olan uyarana ve hareketin çeşidine (tropizma ya da nasti) göre tabloda sınıflandırınız.', T([['Olay', 'Uyaran', 'Hareketin çeşidi ve adı'], ['I', '', ''], ['II', '', ''], ['III', '', ''], ['IV', '', ''], ['V', '', '']], [2, 6, 8], .85),
     'Beş olayın uyaranını ve hareket çeşidini doğru yazar. (Her olayda uyaran 1, hareketin çeşidi 1 puan)',
-    ['I: Dokunma, sismonasti', 'II: Işık, pozitif fototropizma', 'III: Yer çekimi, pozitif gravitropizma (jeotropizma)', 'IV: Işık, fotonasti', 'V: Dokunma, pozitif tigmotropizma (haptotropizma)'],
+    ['I: Dokunma, sismonasti', 'II: Işık, pozitif fototropizma', 'III: Yer çekimi, pozitif geotropizma (gravitropizma)', 'IV: Işık, fotonasti', 'V: Dokunma, pozitif haptotropizma (tigmotropizma)'],
     [('Tablonun bir kısmını doğru doldurur. Her doğru bölüm 1 puandır.', '1-9')]),
   P(4, 'Tropizma ile nasti arasındaki temel farkı, I ve II numaralı olayları karşılaştırarak yazınız.', 4,
     'Farkı uyaranın yönüyle ilişkilendirir, iki olayı karşılaştırır.',
@@ -129,7 +129,7 @@ SENARYO[3] = [
    M('1. gözlem: Çiçek 10 °C’lik ortamda kapalıyken 25 °C’lik ortama alındığında taç yaprakları her yöne doğru açılmıştır. Isı kaynağının sağda ya da solda olması sonucu değiştirmemiştir.', '2. gözlem: Karanlık bir dolapta yan yatırılan saksıdaki lalenin sapı, birkaç gün içinde yukarıya doğru kıvrılmıştır.')], [
   P(9, 'İki gözlemdeki uyaranı ve hareketin adını yazınız. Hareketlerin tropizma ya da nasti olduğuna nasıl karar verdiğinizi gözlemlerden kanıt göstererek açıklayınız.', 6,
     'İki hareketin uyaranını, adını ve kanıtını doğru yazar. (Her gözlem 4, karşılaştırma 1 puan)',
-    ['1. gözlem: Uyaran sıcaklık, hareket termonastidir. Isı kaynağının yönü değişince sonuç değişmemiştir. Hareket uyaranın yönüne bağlı değildir.', '2. gözlem: Uyaran yer çekimi, hareket negatif gravitropizmadır (jeotropizma). Sap, yer çekiminin tersi yönünde kıvrılmıştır. Hareketin yönünü uyaranın yönü belirlemiştir.'],
+    ['1. gözlem: Uyaran sıcaklık, hareket termonastidir. Isı kaynağının yönü değişince sonuç değişmemiştir. Hareket uyaranın yönüne bağlı değildir.', '2. gözlem: Uyaran yer çekimi, hareket negatif geotropizmadır (gravitropizma). Sap, yer çekiminin tersi yönünde kıvrılmıştır. Hareketin yönünü uyaranın yönü belirlemiştir.'],
     [('Yalnızca bir gözlemi uyaranı, adı ve kanıtıyla açıklar.', 4), ('İki hareketin adını yazar ancak kanıt göstermez.', 4)]),
   P(6, 'İkinci gözlemin karanlıkta yapılmasının nedenini ve sapın yukarıya yönelmesinin bitkiye yararını açıklayınız.', 4,
     'Karanlığın nedenini ve yönelmenin yararını açıklar. (Her biri 3 puan)',

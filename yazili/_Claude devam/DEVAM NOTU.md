@@ -6,7 +6,7 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - PDF adları düzenlendi. Soru - öğrenme çıktısı çizelgeleri ve senaryo dosyaları 9, 10, 11, 12 klasörlerinde.
 - 9, 10 ve 11. sınıf için eski biçimli "1. Dönem 2. Yazılı Hazırlık Sunumu" hazır (47, 53 ve 57 slayt).
 - 9, 10 ve 11'in yeni biçimli sunumu ve videosu: "Biyoloji N - 2026-2027 - 1. Dönem 2. Yazılı MEB Soruları (hareketli)", .pptx ve .mp4.
-- MEB'in 2026-2027 1. dönem 2. yazılı PDF'leri (24.12.2026'da geldi) eklendi. Yeni sorular kendi öğrenme çıktısının başında. Toplam: 9'da 28, 10'da 27, 11'de 26 soru, hepsi MEB sorusu. Slayt: 45, 45, 46. Video: 18, 17, 17 dakika.
+- MEB'in 2026-2027 1. dönem 2. yazılı PDF'leri (24.12.2026'da geldi) eklendi. Yeni sorular kendi öğrenme çıktısının başında. Program denetiminden sonra toplam: 9'da 28, 10'da 23, 11'de 24 soru, hepsi MEB sorusu. Slayt: 45, 41, 44. Video: 18, 14,5 ve 16 dakika.
 - YAZILI klasöründe bu PDF'lerin adı "Biyoloji N - 2026-2027 - 1. Dönem 2. Yazılı.pdf" olmalı.
 
 ## Kararlar (öğretmenin istekleri)
@@ -19,6 +19,11 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - Alttaki kaynak yalnızca "MEB örnek sorusu, 2023-2024". PDF görüntüsündeki soru numaraları (1., 3.1. gibi) kapatılacak.
 - Yalnızca MEB soruları olacak, kendi yazdığımız ek soru konmayacak (24.12.2026).
 - Aynı şeyi soran sorular tekrar edilmeyecek: yeni PDF'teki kalır, eskisi çıkar. Çıkan 7 eski soru icerik dosyalarındaki CIKAN listesinde, nedeniyle yazılı.
+- Program denetimi (24.12.2026, öğretmen 10. sınıfta program dışı soru buldu): 81 MEB sorusu ve kendi 82 sorumuz 2026 programı ve MEB'in 2026-2027 ders kitaplarıyla karşılaştırıldı. Eski yılların 11. sınıf sorularından 6'sı program dışı olduğu için çıkarıldı (icerik10.py ve icerik11.py CIKAN listesinde, nedeniyle):
+  - 10: Vater kabarcığı, protein sindirim enzimleri, sindirim hormonları tablosu, karbonhidrat enzimleri ve glikozun yolu.
+  - 11: göz merceğinin uyumu, asetilkolin.
+  - 9 Soru 28 (kurutulan sebze) kaldı, cevaptan enzim çıkarıldı (enzim 9.1.6 konusu). Kitap terimleri: geotropizma, haptotropizma, bükücü ve açıcı kas.
+  - Yeni soru eklerken yalnız öğrenme çıktısına değil, programın "verilmez / değinilmez" sınırlarına ve ders kitabına da bakılacak. Kitaplar tymm.meb.gov.tr/kitap/36 (9), /71 (10), /400 (11); depoya konmaz.
 - Bu hazırlık 9, 10 ve 11 için; 12 hariç. Sorular senaryodaki 1. dönem 2. yazılı çıktılarına göre seçiliyor.
 
 ## Yazılı örnekleri (kendi sorularımız, 24.12.2026)
@@ -42,12 +47,12 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - Site ve hesaplar (kâğıt altlığı, sunum, video): biyolojirehberi.com, YouTube @BiyoRehber, Instagram @biyolojininrehberi.
 
 ## Öğretmenin bakması gereken cevaplar
-- "MEB çözümüne uygun" yazan cevaplar 2026-2027 çözümlerinden kısaltıldı. "Önerilen cevap" yazan 28 cevabı Claude yazdı.
-  - Bunların 20'sinin MEB çözümü YouTube videosu olarak VAR (PDF'teki "Soru çözümlerine ulaşmak" karekodu). Karşılaştırılmadı: YouTube bot doğrulaması istiyor, MEB sitesinde yazılı çözüm yok. Öğretmen cevapların "Önerilen cevap" etiketiyle böyle kalmasını istedi (24.12.2026).
+- "MEB çözümüne uygun" yazan cevaplar 2026-2027 çözümlerinden kısaltıldı. "Önerilen cevap" yazan 22 cevabı Claude yazdı.
+  - Bunların 15'inin MEB çözümü YouTube videosu olarak VAR (PDF'teki "Soru çözümlerine ulaşmak" karekodu). Karşılaştırılmadı: YouTube bot doğrulaması istiyor, MEB sitesinde yazılı çözüm yok. Öğretmen cevapların "Önerilen cevap" etiketiyle böyle kalmasını istedi (24.12.2026).
   - 9: Soru 3, 17, 28 https://youtu.be/vBS-KIQU22A ; Soru 4 https://youtu.be/jaMJQHDSIjk
-  - 10: Soru 6, 7, 24, 25, 26 https://youtu.be/rIv3IgM7Zjg ; Soru 16, 17, 18 https://youtu.be/NzUaH2Yi_Sw ; Soru 19 https://youtu.be/7zAW4dL8o8I ; Soru 27 https://youtu.be/9GEWnbX0JDc
-  - 11: Soru 2 https://youtu.be/FwYCoEsP6eA ; Soru 9, 20 https://youtu.be/eT_bAeI8tR4 ; Soru 24, 25, 26 https://youtu.be/NzUaH2Yi_Sw
-  - Kaynak PDF'inde çözüm karekodu olmayanlar (2023-2024 1. dönem 1. yazılı): 9'da Soru 18, 19, 20, 26, 27; 11'de Soru 8, 16, 17.
+  - 10: Soru 6, 7, 20, 21, 22 https://youtu.be/rIv3IgM7Zjg ; Soru 23 https://youtu.be/9GEWnbX0JDc
+  - 11: Soru 2 https://youtu.be/FwYCoEsP6eA ; Soru 18 https://youtu.be/eT_bAeI8tR4 ; Soru 22, 23, 24 https://youtu.be/NzUaH2Yi_Sw
+  - Kaynak PDF'inde çözüm karekodu olmayanlar (2023-2024 1. dönem 1. yazılı): 9'da Soru 18, 19, 20, 26, 27; 11'de Soru 8, 15.
 - 11. sınıfta canavar otu (oksin), Corti'nin sırası ve Taha'nın refleksi (omurilik) soruları. Gül reçeli sorusunda MEB çözümü "L, M, N ve R" derken puanlama satırında "beş durum" yazıyor; çözüm esas alındı.
 
 ## Teknik
