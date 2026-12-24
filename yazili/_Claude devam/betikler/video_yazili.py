@@ -208,7 +208,7 @@ class Son(Sahne):
             u = cik(pr(t, 1.6 + i * .4, .45)); dx = -900 * (1 - u); e = etiket(a, 34, SARI, DK); sol(b, e, 86 + dx, 560 + i * 110); sol(b, yazi(m, 50, BEYAZ, kal=700), 400 + dx, 566 + i * 110)
         sol(b, yazi('Sorular MEB örnek sorularına paralel hazırlanmıştır. MEB yayını değildir.', 26, ACIK, kal=500), 110, 1000, pr(t, 2.6, .5)); return b
 def sahneler():
-    return [YKapak(f'{SIN}. Sınıf Biyoloji', f'1. dönem 2. yazılı örneği\nSenaryo {SN}\n{len(SOR)} soru, 100 puan', 5), Liste(), Kartlar('Nasıl çalışacağız?', I.KURAL[:2] + [('Karşılaştır', 'Örnek çözüme bak, eksiklerini kendi kâğıdında tamamla.')])] + [YSoru(i, j) for i, j in PARCA] + [Son()]
+    return [YKapak(f'{SIN}. Sınıf Biyoloji', f'1. dönem 2. yazılı örneği\nSenaryo {SN}\n{len(SOR)} soru, 100 puan\nMEB örnek sorularına benzer, özgün sorular', 5.5), Liste(), Kartlar('Nasıl çalışacağız?', I.KURAL[:2] + [('Karşılaştır', 'Örnek çözüme bak, eksiklerini kendi kâğıdında tamamla.')])] + [YSoru(i, j) for i, j in PARCA] + [Son()]
 if __name__ == '__main__':
     v.sahneler = sahneler; v.CIK = CIK = sys.argv[3]; tmp = CIK + '_parca'; os.makedirs(tmp, exist_ok=True); L = sahneler()
     if '--kare' in sys.argv:

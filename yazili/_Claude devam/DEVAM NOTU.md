@@ -33,7 +33,7 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 
 ## Sıradaki iş
 1. Öğretmen 12 yazılı örneğini inceleyecek (yanıtları Claude yazdı). Düzeltmeler sorular dosyalarında yapılıp yeniden üretilecek.
-2. İstenirse 12 video için YouTube başlık, açıklama, etiket ve kapak.
+2. YouTube metinleri ve kapaklar hazır: `Yazılı örnekleri/YouTube`, betik `python youtube_yazili.py 9 1 <çıktı klasörü>`. Kapakta ve açılışta "MEB sorularına benzer" yazar. Öğretmen ÖDSGM adının geçmemesini istedi.
 
 ## Kendi yazılılarımızın sunum PDF'i ve videosu
 - Her senaryo için: yazılı kâğıdı (docx, pdf), sunum PDF'i ("(sunum).pdf") ve yaklaşık 8 dakikalık maskotlu kart videosu (yalnızca efekt sesi).

@@ -17,8 +17,8 @@ for s in L:
     z += round(s.sure * v.FPS) / v.FPS
 assert all(b[0] - a[0] >= 10 for a, b in zip(bol, bol[1:])) and z - bol[-1][0] >= 10, 'bölüm 10 sn altında'
 kod = [(c[0], c[1]) for c in v.I.CIKTI]; no = 0
-BAS = f'{S}. Sınıf Biyoloji 1. Dönem 2. Yazılıya Hazırlık | {n} MEB Örnek Sorusu | Genel Tekrar'
-YED = [f'{S}. Sınıf Biyoloji 1. Dönem 2. Yazılı Soruları ve Cevapları | MEB Örnek Soruları 2026-2027', f'MEB’in {n} Örnek Sorusuyla {S}. Sınıf Biyoloji 2. Yazılıya Hazırlık']
+BAS = f'MEB ÖRNEK YAZILI SORULARI | {n} MEB Örnek Sorusu | {S}. Sınıf 1. Dönem 2. Yazılı'
+YED = [f'MEB ÖRNEK YAZILI SORULARI | {n} MEB Örnek Sorusu | {S}. Sınıf Biyoloji 1. Dönem 2. Yazılı', f'{S}. Sınıf Biyoloji 1. Dönem 2. Yazılı Soruları ve Cevapları | MEB Örnek Soruları 2026-2027', f'MEB’in {n} Örnek Sorusuyla {S}. Sınıf Biyoloji 2. Yazılıya Hazırlık']
 AC = f'''{S}. sınıf biyoloji 1. dönem 2. yazılıya MEB’in yayımladığı {n} örnek soruyla hazırlanıyoruz. Bu yılın (2026-2027) örnek soruları ile geçmiş yılların bu sınava uyan soruları tek videoda.
 
 Nasıl çalışmalı?
@@ -32,7 +32,7 @@ Nasıl çalışmalı?
 CEVAPLAR HAKKINDA
 “MEB çözümüne uygun” yazan cevaplar MEB’in 2026-2027 çözümlerinden kısaltıldı. “Önerilen cevap” yazanlar örnek cevaptır, farklı doğru ifadeler de olabilir.
 
-Sorular: Millî Eğitim Bakanlığı (ÖDSGM) örnek yazılı soruları. Bu video MEB’in resmî yayını değildir.
+Sorular: Millî Eğitim Bakanlığı örnek yazılı soruları. Bu video MEB’in resmî yayını değildir.
 
 Zorlandığın sorunun numarasını yorumlara yaz. Yazılıda başarılar!
 
