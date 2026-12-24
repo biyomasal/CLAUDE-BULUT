@@ -2,7 +2,7 @@
 Koordinatlar PDF noktasıdır (x0, y0, x1, y1). Cevap kutuları (x, y, genişlik, yükseklik).
 *yıldız içi* metin vurgu rengiyle yazılır."""
 A, B, C = '2023-2024', '2024-2025', '2026-2027'
-SINIF, MASKOT, AD = 9, 'dedektif', 'Hücre Dedektifi'
+SINIF, MASKOT, AD = 9, 'dedektif', '9. Sınıf Biyoloji'
 RENK = dict(dk1='1F1633', lt1='FFFFFF', dk2='35206B', lt2='F1ECFB', accent1='6A3FC4', accent2='FFC93C', accent3='3CCB9B', accent4='6F6885', accent5='F26B5E', accent6='2D8FBF', hlink='6A3FC4', folHlink='6F6885')
 CIKTI = [
     ('9.1.1', 'Biyolojideki dönüm noktalarının insan hayatına katkılarını sorgulayabilme', [1, 0, 1, 1]),
@@ -10,13 +10,14 @@ CIKTI = [
     ('9.1.4', 'Çevresindeki canlıların özelliklerini bilimsel olarak gözlemleyebilme', [1, 3, 2, 3]),
     ('9.1.5', 'İnorganik moleküllerin önemi hakkında bilimsel çıkarım yapabilme', [3, 2, 3, 2])]
 SENARYO_NOT = '9.1.2, 9.1.4 ve 9.1.5 her senaryoda var. En çok soru 9.1.4 ve 9.1.5’ten geliyor.'
-KURAL = [('İpucunu oku', 'Vaka ekrana gelince metni ve görseli dikkatle incele.'),
+KURAL = [('Soruyu oku', 'Soru ekrana gelince metni ve görseli dikkatle incele.'),
          ('Cevabını yaz', 'Süre başlayınca durdur, cevabını deftere yaz.'),
          ('Karşılaştır', 'Cevap yazılırken eksiklerini kendi kâğıdında tamamla.')]
+ALT = '1. dönem 2. yazılıya hazırlık\nMEB’in yayımladığı 18 örnek soru\n4 öğrenme çıktısı'
 TEKRAR = [('9.1.1', 'Katkıyı “çünkü” ile gerekçelendir.'), ('9.1.2', 'Bilgi değişebilir, bilimin tek yöntemi yoktur.'),
           ('9.1.2', 'Bağımsız: değiştirdiğin. Bağımlı: ölçtüğün.'), ('9.1.4', 'Dengeliyorsa homeostazi, atıyorsa boşaltım.'),
           ('9.1.4', 'Virüs hücresizdir ama kalıtsal materyali vardır.'), ('9.1.5', 'Suyun öz ısısı yüksektir, molekülleri birbirini çeker.')]
-KAPANIS = ('Tüm vakalar çözüldü!', 'Zorlandığın soruları işaretle,\nyarın yalnızca onlara dön.\nBaşarılar dedektif!')
+KAPANIS = ('Tüm soruları tamamladın!', 'Zorlandığın soruları işaretle,\nyarın yalnızca onlara dön.\nSınavda başarılar!')
 
 def S(kod, baslik, pdf, soru, kirp, sari, kok, uyari, cevap, ipucu, resmi=False, daire=(), sen=None):
     return dict(tip='soru', kod=kod, baslik=baslik, pdf=pdf, soru=soru, kirp=kirp, sari=sari, kok=kok, uyari=uyari,

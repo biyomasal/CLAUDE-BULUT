@@ -33,6 +33,14 @@ def bul(pg, metin, kirp):
     for q in r[1:]:
         if abs(q.y0 - u[0].y0) < 2 and -1 < q.x0 - u[0].x1 < 4: u[0] = u[0] | q
     return [oturt(pg, q) for q in u]
+def numaralar(pg, kirp):
+    """Görüntüdeki soru numaraları (3. ya da 3.1.): sunumdaki numarayla karışmasın diye beyazla kapatılır"""
+    W = pg.get_text('words', clip=pymupdf.Rect(kirp)); out = []
+    for w in W:
+        if w[0] < 66 and re.fullmatch(r'\d(\.\d)?\.', w[4]):
+            sag = min([v[0] for v in W if abs(v[1] - w[1]) < 4 and v[0] > w[0] + 2 and v is not w] or [w[2] + 3])
+            out.append((w[0] - 4, w[1] - .5, max(w[2], min(sag - 1.5, w[2] + 5)), w[3] + .5))
+    return out
 _f = {}
 def font(ad, px, w=None):
     k = (ad, px, w)

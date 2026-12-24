@@ -2,8 +2,9 @@
 python sunum.py <sınıf> <YAZILI klasörü> <çıktı.pptx>"""
 import sys, io, importlib
 from motor import *
-from ortak import sayfa, bul, yerlesim, parcala, pymupdf
+from ortak import sayfa, bul, numaralar, yerlesim, parcala, pymupdf
 from pptx.dml.color import RGBColor
+from PIL import ImageDraw
 SIN = int(sys.argv[1]); KOK = sys.argv[2]; I = importlib.import_module(f'icerik{SIN}')
 MUR, VUR = RGBColor(24, 58, 158), RGBColor(208, 32, 72); KIR = T.ACCENT_5
 CX, CY, CW, CH = .3, .95, 9.95, 6.1            # kâğıt alanı (inç)
@@ -49,13 +50,16 @@ def balon(d, s, y, h, bas, t, renk, tc):
 def soru(d, k, q):
     oku = q['tip'] == 'oku'
     if not oku: d.n += 1
-    s = d.yeni('Cevap', q['baslik'], ''); gecis(s, k); c = Canli(); tt = s.shapes.title
-    tt.left, tt.top, tt.width, tt.height = [Inches(v) for v in (2.05, .14, 8.9, .7)]; tt.text_frame.paragraphs[0].runs[0].font.size = Pt(28)
-    d.sekil(s.shapes, M.ROUNDED_RECTANGLE, .3, .22, 1.55, .54, ANA, 'METİN' if oku else f'SORU {d.n}', 18, r=.27); d.sekil(s.shapes, M.ROUNDED_RECTANGLE, 11.85, .22, 1.2, .54, SARI, q['kod'], 18, DK, r=.27)
+    ad = 'METİN' if oku else f'SORU {d.n}'; s = d.yeni('Cevap', ad, ''); gecis(s, k); c = Canli(); tt = s.shapes.title
+    tt.left, tt.top, tt.width, tt.height = [Inches(v) for v in (.3, .16, 1.9, .64)]; tt.text_frame.paragraphs[0].runs[0].font.size = Pt(24); tt.text_frame.paragraphs[0].runs[0].font.color.theme_color = LT; tt.text_frame.paragraphs[0].alignment = A.CENTER
+    tt._element.spPr.append(parse_xml(f'<a:prstGeom {PNS} prst="roundRect"><a:avLst><a:gd name="adj" fmla="val 50000"/></a:avLst></a:prstGeom>')); tt.fill.solid(); tt.fill.fore_color.theme_color = ANA
+    d.sekil(s.shapes, M.ROUNDED_RECTANGLE, 11.85, .22, 1.2, .54, SARI, q['kod'], 18, DK, r=.27)
     pg = sayfa(KOK, SIN, q['pdf']); K = q['kirp']; o = min(CW / (K[2] - K[0]), CH / (K[3] - K[1])); w, h = (K[2] - K[0]) * o, (K[3] - K[1]) * o; x0, y0 = CX + (CW - w) / 2, CY + (CH - h) / 2
     pt = o * 72                                  # PDF puntosu -> slayt puntosu
     kg = d.sekil(s.shapes, M.RECTANGLE, x0 - .05, y0 - .05, w + .1, h + .1, LT, ad='Kâğıt'); kg.line.color.theme_color = ANA; kg.line.width = Pt(1.25)
-    im = pg.get_pixmap(dpi=300, clip=pymupdf.Rect(K), alpha=False).tobytes('png'); r = s.shapes.add_picture(io.BytesIO(im), Inches(x0), Inches(y0), Inches(w), Inches(h)); r.name = 'MEB sorusu'
+    im = pg.get_pixmap(dpi=300, clip=pymupdf.Rect(K), alpha=False); g = Image.frombytes('RGB', (im.width, im.height), im.samples); z = ImageDraw.Draw(g)
+    for a in numaralar(pg, K): z.rectangle([(a[0] - K[0]) * 300 / 72, (a[1] - K[1]) * 300 / 72, (a[2] - K[0]) * 300 / 72, (a[3] - K[1]) * 300 / 72], fill='white')
+    im = io.BytesIO(); g.save(im, 'PNG'); im = im.getvalue(); r = s.shapes.add_picture(io.BytesIO(im), Inches(x0), Inches(y0), Inches(w), Inches(h)); r.name = 'MEB sorusu'
     r._element.nvPicPr.cNvPr.set('descr', ' '.join(pg.get_text(clip=pymupdf.Rect(K)).split()))
     X = lambda v: x0 + (v - K[0]) * o; Y = lambda v: y0 + (v - K[1]) * o
     isr = []
@@ -82,12 +86,15 @@ def soru(d, k, q):
     if not oku:
         b = balon(d, s, 3.05, 1.95, 'Puanı kaçırma!', q['ipucu'], LT, DK); b.line.color.theme_color = YESIL; b.line.width = Pt(3)
         e = d.sekil(s.shapes, M.ROUNDED_RECTANGLE, 10.6, 5.12, 2.35, .42, YESIL, 'MEB çözümüne uygun' if q['resmi'] else 'Önerilen cevap', 14, DK, r=.1, ad='Damga'); c.yeni((e.shape_id, 'zoom', 300), (b.shape_id, 'zoom', 400))
-    d.maskot(s, 11.05, 5.68, 1.3, 'dusun' if oku else 'mutlu'); y, dn, z, _ = q['pdf']
-    d.yazi(s, .35, 7.13, 9.5, .25, f'MEB örnek sorusu: {y}, {SIN}. sınıf, {dn}. dönem {z}. yazılı' + (f', senaryo {q["sen"]}' if q['sen'] else '') + f', soru {q["soru"]}', 11, GRI)
+    d.maskot(s, 11.05, 5.68, 1.3, 'dusun' if oku else 'mutlu'); 
+    d.yazi(s, .35, 7.13, 9.5, .25, f'MEB örnek sorusu, {q["pdf"][0]}', 12, GRI)
     c.bitir(s)
 
 d = Deste(SIN, I.RENK, I.MASKOT, I.CIKTI); n = sum(q['tip'] == 'soru' for q in I.SORULAR)
-d.kapak(f'{SIN}. SINIF BİYOLOJİ', I.AD, f'1. dönem 2. yazılıya hazırlık\n{n} soru, {len(I.CIKTI)} öğrenme çıktısı', ''); d.senaryo('Sınavda ne çıkacak?', I.SENARYO_NOT, ''); d.kurallar('Nasıl çalışacağız?', I.KURAL, '')
+d.kapak('', I.AD, I.ALT, ''); kp = d.p.slides[0]
+for e in list(kp.shapes):                       # üst satır ve düğme kapakta yok
+    if e.has_text_frame and (e.text_frame.text == 'MEB örnek sorularıyla hazırlık' or (not e.text_frame.text and e.shape_type == 17)): e._element.getparent().remove(e._element)
+d.senaryo('Sınavda ne çıkacak?', I.SENARYO_NOT, ''); d.kurallar('Nasıl çalışacağız?', I.KURAL, '')
 kod = None
 for k, q in enumerate(I.SORULAR):
     if q['kod'] != kod: kod = q['kod']; d.kisim(kod); gecis(d.p.slides[len(d.p.slides) - 1], 4)

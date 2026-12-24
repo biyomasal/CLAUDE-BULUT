@@ -171,10 +171,10 @@ class Deste:
         d.sekil(s.shapes, M.ROUNDED_RECTANGLE, .8, 5.55, 5.6, .7, SARI, 'MEB örnek sorularıyla hazırlık', 20, DK, r=.2)
     def senaryo(d, baslik, nt, not_):
         s = d.yeni('Bilgi', baslik, not_); n = len(d.cikti[0][2]); r = len(d.cikti)
-        W = [1.5, 12.1 - 1.5 - n * 1.02] + [1.02] * n; H = min(.6, 3.7 / (r + 2)); z0 = 14 if r > 5 else 16
+        W = [1.5, 12.1 - 1.5 - n * 1.3] + [1.3] * n; H = min(.6, 3.7 / (r + 2)); z0 = 14 if r > 5 else 16
         t = s.shapes.add_table(r + 2, n + 2, Inches(.6), Inches(1.45), Inches(12.1), Inches(H * (r + 2))).table
         d.tablo_stil(t, W)
-        for j, v in enumerate(['Kod', 'Ne isteniyor?'] + [f'Sen. {i+1}' for i in range(n)]): d.hucre(t.cell(0, j), v, z0, LT, True, KOYU, A.LEFT if j < 2 else A.CENTER)
+        for j, v in enumerate(['Kod', 'Ne isteniyor?'] + [f'Senaryo {i+1}' for i in range(n)]): d.hucre(t.cell(0, j), v, z0, LT, True, KOYU, A.LEFT if j < 2 else A.CENTER)
         for i, (k, ad, sy) in enumerate(d.cikti, 1):
             z = ACIK if i % 2 == 0 else LT
             d.hucre(t.cell(i, 0), k, z0, ANA, True, z); d.hucre(t.cell(i, 1), ad, z0, DK, False, z)
@@ -214,7 +214,7 @@ class Deste:
         d.yazi(s, .8, 1.0, 7.6, 1.2, kod, 60, SARI, True, baslik=True)
         d.yazi(s, .8, 5.0, 7, .4, 'Senaryolara göre soru sayısı', 16, LT)
         for j, v in enumerate(sy):
-            d.sekil(s.shapes, M.ROUNDED_RECTANGLE, .8 + j * 1.4, 5.5, 1.25, .95, SARI if v else KOYU, f'Sen. {j+1}\n{v or "–"}', 16, DK if v else LT, r=.15)
+            d.sekil(s.shapes, M.ROUNDED_RECTANGLE, .8 + j * 1.4, 5.5, 1.25, .95, SARI if v else KOYU, f'Senaryo {j+1}\n{v or "–"}', 16, DK if v else LT, r=.15)
     def hap(d, baslik, kart, ip, not_=None):
         s = d.yeni('Bilgi', baslik, not_ or 'Kısa hatırlatma. ' + ' '.join(f'{a}: {b}' for a, b in kart) + ' ' + ip)
         d.kartlar(s, kart, 1.6, 3.7, ACIK, ANA); d.ipucu(s, ip, 'Aklında kalsın:')

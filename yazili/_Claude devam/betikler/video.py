@@ -151,7 +151,7 @@ class Senaryo(Sahne):
     def __init__(s): super().__init__(); s.n = len(I.CIKTI); s.sure = 4.5 + s.n * .75 + 3; s.ses = [(.8 + i * .45, 'pop') for i in range(s.n + 1)]; s.anlar = [s.sure - .1]
     def ciz(s, t):
         b = zemin('acik').copy(); d = ImageDraw.Draw(b); sol(b, yazi('Sınavda ne çıkacak?', 76, KOYU, kal=800), 90, 40)
-        ns = len(I.CIKTI[0][2]); cw = 118; x0 = 90; x1 = 1830; h = min(112, 690 // (s.n + 1)); y = 180
+        ns = len(I.CIKTI[0][2]); cw = 158; x0 = 90; x1 = 1830; h = min(112, 690 // (s.n + 1)); y = 180
         def satir(i, a, m, sy, zem, bas=False):
             u = cik(pr(t, .5 + i * .45, .45))
             if u <= 0: return
@@ -165,7 +165,7 @@ class Senaryo(Sahne):
                 g = max(0, zip_(pr(t, .9 + i * .45 + j * .08, .35)))
                 if v and g > .1: R = 32 * g; d.ellipse((cx - R, yy + oy - R, cx + R, yy + oy + R), fill=SARI)
                 yapis(b, yazi(str(v) if v else '–', 36, DK if v else GRI), cx, yy + oy + 4)
-        satir(0, 'Kod', 'Ne isteniyor?', [f'Sen. {j+1}' for j in range(ns)], KOYU, True)
+        satir(0, 'Kod', 'Ne isteniyor?', [f'Senaryo {j+1}' for j in range(ns)], KOYU, True)
         for i, (a, m, sy) in enumerate(I.CIKTI, 1): satir(i, a, m, sy, BEYAZ)
         t0 = .9 + s.n * .45 + .3; u = max(0, zip_(pr(t, t0, .5)))
         if u:
@@ -196,7 +196,7 @@ class Kisim(Sahne):
         u = cik(pr(t, .8, .6)); sol(b, yazi(ad, 66, BEYAZ, 1020, 700), 110 - 400 * (1 - u), 330, u)
         sol(b, yazi('Senaryolara göre soru sayısı', 34, ACIK, kal=500), 110, 760, pr(t, 1.3, .4))
         for j, v in enumerate(sy):
-            c = SARI if v else KOYU; q = kutu(180, 130, 24, c).copy(); e = yazi(f'Sen. {j+1}\n{v or "–"}', 38, DK if v else BEYAZ, hiza='orta', ar=1.15); q.alpha_composite(e, (24 + 90 - e.width // 2, 24 + 14)); yapis(b, q, 200 + j * 205, 890, max(0, zip_(pr(t, 1.5 + j * .18, .4))))
+            c = SARI if v else KOYU; q = kutu(200, 130, 24, c).copy(); e = yazi(f'Senaryo {j+1}\n{v or "–"}', 36, DK if v else BEYAZ, hiza='orta', ar=1.15); q.alpha_composite(e, (24 + 100 - e.width // 2, 24 + 14)); yapis(b, q, 210 + j * 225, 890, max(0, zip_(pr(t, 1.5 + j * .18, .4))))
         return b
 
 PX0, PY0, PW, PH = 36, 120, 1440, 900
@@ -228,7 +228,7 @@ class Soru(Sahne):
         random.seed(i); s.kon = [(random.uniform(-1, 1), random.uniform(-1.6, -.5), random.choice([SARI, YESIL, KIR, ANA]), random.uniform(8, 17), random.random() * 6) for _ in range(60)]
     def hazirla(s):
         K = s.q['kirp']; p = s.pg.get_pixmap(matrix=pymupdf.Matrix(s.s, s.s), clip=pymupdf.Rect(K), alpha=False)
-        s.kagit = Image.frombytes('RGB', (p.width, p.height), p.samples); s.x = PX0 + (PW - p.width) // 2; s.y = PY0 + (PH - p.height) // 2
+        s.kagit = Image.frombytes('RGB', (p.width, p.height), p.samples); d = ImageDraw.Draw(s.kagit); [d.rectangle(s.P(r), fill=BEYAZ) for r in numaralar(s.pg, K)]; s.x = PX0 + (PW - p.width) // 2; s.y = PY0 + (PH - p.height) // 2
         s.golge = kutu(p.width + 16, p.height + 16, 14, BEYAZ); s.tam = None
     def P(s, r): K = s.q['kirp']; return [(r[0] - K[0]) * s.s, (r[1] - K[1]) * s.s, (r[2] - K[0]) * s.s, (r[3] - K[1]) * s.s]
     def oge(s, im, o, u):
@@ -256,13 +256,12 @@ class Soru(Sahne):
         if s.kagit is None: s.hazirla()
         q = s.q; b = zemin('acik').copy(); d = ImageDraw.Draw(b)
         # üst şerit
-        e = etiket('METİN' if s.oku else f'SORU {s.no}', 38, ANA, BEYAZ); sol(b, e, 14, 8); x = 14 + e.width - 6
-        sol(b, yazi(q['baslik'], 54, KOYU, kal=800), x, 20)
+        e = etiket('METİN' if s.oku else f'SORU {s.no}', 48, ANA, BEYAZ); sol(b, e, 14, 0)
         e = etiket(q['kod'], 34, SARI, DK); sol(b, e, W - e.width - 8, 12)
         g = (s.no - (1 if s.oku else 0) - (0 if s.oku else 1) + (0 if s.oku else kis(t / s.sure))) / s.top
         d.rectangle((0, H - 10, W, H), fill=acik(ANA, .75)); d.rectangle((0, H - 10, int(W * g), H), fill=ANA)
-        y, dn, z, _ = q['pdf']; k = f'MEB örnek sorusu: {y}, {SIN}. sınıf, {dn}. dönem {z}. yazılı' + (f', senaryo {q["sen"]}' if q['sen'] else '') + f', soru {q["soru"]}'
-        sol(b, yazi(k, 21, GRI, kal=500), 44, 1043)
+        k = f'MEB örnek sorusu, {q["pdf"][0]}'
+        sol(b, yazi(k, 24, GRI, kal=500), 44, 1036)
         # biten işaretleri kâğıda işle
         while s.bit < len(s.ol) and t >= s.ol[s.bit][0] + s.ol[s.bit][1]: s.oge(s.kagit, s.ol[s.bit], 1); s.bit += 1
         im = s.kagit; uc = None
@@ -307,7 +306,7 @@ def damga(t):
     d.rounded_rectangle((4, 4, w * 2 - 5, h * 2 - 5), 34, fill=(*acik(YESIL, .8), 255), outline=(*tuple(int(v * .7) for v in YESIL), 255), width=10); im = im.resize((w, h), Image.LANCZOS); im.alpha_composite(y, (30, 18)); return im
 
 def sahneler():
-    n = sum(1 for q in I.SORULAR if q['tip'] == 'soru'); L = [Kapak(I.AD, f'1. dönem 2. yazılıya hazırlık\n{n} soru, {len(I.CIKTI)} öğrenme çıktısı', f'{SIN}. SINIF BİYOLOJİ', 'MEB örnek sorularıyla'), Senaryo(), Kartlar('Nasıl çalışacağız?', I.KURAL)]
+    n = sum(1 for q in I.SORULAR if q['tip'] == 'soru'); L = [Kapak(I.AD, I.ALT), Senaryo(), Kartlar('Nasıl çalışacağız?', I.KURAL)]
     kod = None
     for i, q in enumerate(I.SORULAR):
         if q['kod'] != kod: kod = q['kod']; L.append(Kisim([c[0] for c in I.CIKTI].index(kod)))
@@ -329,7 +328,7 @@ def gecis(tip, a, b, u):
     return c
 def isle(a):
     i, yol, sinir = a; L = sahneler(); s = L[i]; n = round(s.sure * FPS); onc = L[i - 1].ciz(L[i - 1].sure) if i else None
-    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-threads', '1', '-pix_fmt', 'yuv420p', '-g', '60', yol], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-tune', 'animation', '-crf', '23', '-threads', '1', '-pix_fmt', 'yuv420p', '-g', '60', yol], stdin=subprocess.PIPE)
     for k in range(n):
         t = k / FPS; im = s.ciz(t)
         if onc is not None and t < GS: im = gecis(s.giris, onc, im, t / GS)

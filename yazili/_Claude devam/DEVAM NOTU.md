@@ -12,6 +12,9 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - Maskotlu kart biçimi ileride KENDİ örnek sorularımız için kullanılacak.
 - MEB örnek soruları yeniden yazılmayacak: PDF'den birebir ekran görüntüsü alınacak, cevap görüntünün üzerine yazılacak.
 - Videoda geçişler, işaretlemeler ve uyarılar hareketli ve eğlenceli olacak.
+- Dil çocuksu olmayacak: "Hücre Dedektifi", "vaka" gibi ifadeler yok. Kapak: sınıf adı, "1. dönem 2. yazılıya hazırlık", "MEB’in yayımladığı 18 örnek soru", "4 öğrenme çıktısı".
+- "Sen. 1" değil "Senaryo 1" yazılacak. Soru ekranında yalnızca "SORU 3" yazacak, eğlenceli başlık olmayacak.
+- Alttaki kaynak yalnızca "MEB örnek sorusu, 2023-2024". PDF görüntüsündeki soru numaraları (1., 3.1. gibi) kapatılacak.
 - Bu hazırlık 9, 10 ve 11 için; 12 hariç. Sorular senaryodaki 1. dönem 2. yazılı çıktılarına göre seçiliyor.
 
 ## Sıradaki iş
