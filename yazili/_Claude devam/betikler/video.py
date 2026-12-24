@@ -12,7 +12,7 @@ I = importlib.import_module(f'icerik{SIN}')
 hx = lambda s: tuple(int(s[i:i+2], 16) for i in (0, 2, 4))
 KOYU, ACIK, ANA, SARI, YESIL, GRI, KIR, DK = [hx(I.RENK[k]) for k in ('dk2', 'lt2', 'accent1', 'accent2', 'accent3', 'accent4', 'accent5', 'dk1')]
 BEYAZ = (255, 255, 255); MUREKKEP = (24, 58, 158); VURGU = (208, 32, 72)
-EL = 'PatrickHand-Regular.ttf'
+EL = 'ElYazisi.ttf'
 B2 = lambda px, w=700: font('Baloo2.ttf', px, w)
 kis = lambda x, a=0., b=1.: max(a, min(b, x))
 pr = lambda t, a, d: kis((t - a) / d)
@@ -158,7 +158,7 @@ class Senaryo(Sahne):
             dx = int((1 - u) * 1900); yy = y + i * h
             d.rounded_rectangle((x0 + dx, yy, x1 + dx, yy + h - 10), 18, fill=zem); f = BEYAZ if bas else DK; oy = (h - 10) / 2
             e = yazi(a, 34, SARI if bas else ANA, kal=800); sol(b, e, x0 + 28 + dx, yy + oy - 27)
-            e = yazi(m, 30, f, x1 - x0 - 230 - ns * cw, 550, ar=1.1); sol(b, e, x0 + 190 + dx, yy + oy - e.height / 2 + 2)
+            e = yazi(m, 30 if h > 90 else 26, f, x1 - x0 - 230 - ns * cw, 550, ar=1.1); sol(b, e, x0 + 190 + dx, yy + oy - e.height / 2 + 2)
             for j, v in enumerate(sy):
                 cx = x1 - (ns - j - .5) * cw + dx
                 if bas: yapis(b, yazi(v, 30, f), cx, yy + oy + 3); continue
@@ -169,7 +169,7 @@ class Senaryo(Sahne):
         for i, (a, m, sy) in enumerate(I.CIKTI, 1): satir(i, a, m, sy, BEYAZ)
         t0 = .9 + s.n * .45 + .3; u = max(0, zip_(pr(t, t0, .5)))
         if u:
-            m_ciz(b, t, 170, 955, 190, 'mutlu'); e = yazi(I.SENARYO_NOT, 38, DK, 1420, 600); k = kutu(1500, e.height + 34, 26, SARI).copy(); k.alpha_composite(e, (60, 40)); yapis(b, k, 1060, 955, u)
+            m_ciz(b, t, 170, 965, 190 if s.n < 5 else 165, 'mutlu'); e = yazi(I.SENARYO_NOT, 38, DK, 1420, 600); k = kutu(1500, e.height + 34, 26, SARI).copy(); k.alpha_composite(e, (60, 40)); yapis(b, k, 1060, 955, u)
         return b
 class Kartlar(Sahne):
     def __init__(s, bas, kart, no=True, sut=3, sure=None):
@@ -260,7 +260,7 @@ class Soru(Sahne):
         e = etiket(q['kod'], 34, SARI, DK); sol(b, e, W - e.width - 8, 12)
         g = (s.no - (1 if s.oku else 0) - (0 if s.oku else 1) + (0 if s.oku else kis(t / s.sure))) / s.top
         d.rectangle((0, H - 10, W, H), fill=acik(ANA, .75)); d.rectangle((0, H - 10, int(W * g), H), fill=ANA)
-        k = f'MEB örnek sorusu, {q["pdf"][0]}'
+        k = kaynak(q['pdf'])
         sol(b, yazi(k, 24, GRI, kal=500), 44, 1036)
         # biten işaretleri kâğıda işle
         while s.bit < len(s.ol) and t >= s.ol[s.bit][0] + s.ol[s.bit][1]: s.oge(s.kagit, s.ol[s.bit], 1); s.bit += 1

@@ -6,9 +6,35 @@ from PIL import ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); FONT = os.path.join(HERE, 'fontlar')
 _d = {}
 def sayfa(kok, sinif, pdf):
-    y, d, z, p = pdf; f = os.path.join(kok, str(sinif), f'Biyoloji {sinif} - {y} - {d}. Dönem {z}. Yazılı.pdf')
+    """pdf: (yıl, dönem, yazılı, sayfa[, kaynak sınıf]) ya da birles()/ekle() ile kurulan sayfa"""
+    if isinstance(pdf, dict): return _kur(kok, pdf)
+    y, d, z, p, *k = pdf; sinif = k[0] if k else sinif; f = os.path.join(kok, str(sinif), f'Biyoloji {sinif} - {y} - {d}. Dönem {z}. Yazılı.pdf')
     if f not in _d: _d[f] = pymupdf.open(stream=open(f, 'rb').read(), filetype='pdf')   # paralel işlerde dosya imleci paylaşılmasın
     return _d[f][p - 1]
+def birles(yil, sinif, W, H, *par):
+    """Aynı MEB sorusunun parçalarını (görsel, kök, tablo) boşlukları atarak tek kâğıda dizer; içeriği değiştirmez.
+    par: (kaynak pdf, (x0, y0, x1, y1), (yeni x, yeni y), ölçek)"""
+    return dict(yil=yil, sinif=sinif, W=W, H=H, par=par, ciz=None)
+def ek(W, H, ciz): return dict(yil=None, sinif=0, W=W, H=H, par=(), ciz=ciz)      # kendi yazdığımız ek soru
+def yil(pdf): return pdf['yil'] if isinstance(pdf, dict) else pdf[0]
+def kaynak(pdf): return f'MEB örnek sorusu, {yil(pdf)}' if yil(pdf) else 'Ek soru (MEB sorusu değildir)'
+class Kalem:
+    """Ek soru kâğıdına yazı, çizgi ve tablo çizer"""
+    def __init__(s, pg):
+        s.pg = pg; pg.insert_font('ar', os.path.join(FONT, 'LiberationSans-Regular.ttf')); pg.insert_font('ab', os.path.join(FONT, 'LiberationSans-Bold.ttf'))
+        s.f = {k: pymupdf.Font(fontfile=os.path.join(FONT, f'LiberationSans-{v}.ttf')) for k, v in (('ar', 'Regular'), ('ab', 'Bold'))}
+    def yaz(s, x, y, t, pt=11, b=False, orta=False, renk=(.13, .12, .13)):
+        k = 'ab' if b else 'ar'; x -= s.f[k].text_length(t, pt) / 2 if orta else 0; s.pg.insert_text((x, y), t, fontname=k, fontsize=pt, color=renk)
+    def kutu(s, *r, dolgu=None, renk=(.3, .3, .3)): s.pg.draw_rect(pymupdf.Rect(r), color=renk, fill=dolgu, width=.8)
+_k = {}
+def _kur(kok, q):
+    if id(q) not in _k:
+        n = pymupdf.open(); p = n.new_page(width=q['W'], height=q['H'])
+        for src, r, (x, y), o in q['par']:
+            g = sayfa(kok, q['sinif'], src); r = pymupdf.Rect(r); p.show_pdf_page(pymupdf.Rect(x, y, x + r.width * o, y + r.height * o), g.parent, g.number, clip=r)
+        if q['ciz']: q['ciz'](Kalem(p)); n.set_metadata({'title': 'ek'})
+        _k[id(q)] = pymupdf.open(stream=n.tobytes(), filetype='pdf')
+    return _k[id(q)][0]
 def oturt(pg, q, Z=6):
     """PDF'nin yazı katmanı birkaç harf kayık olabiliyor: kenarları görüntüdeki en yakın kelime boşluğuna çeker"""
     c = pymupdf.Rect(q.x0 - 30, q.y0 + 2, q.x1 + 30, q.y1 - 1) & pg.rect
@@ -35,9 +61,10 @@ def bul(pg, metin, kirp):
     return [oturt(pg, q) for q in u]
 def numaralar(pg, kirp):
     """Görüntüdeki soru numaraları (3. ya da 3.1.): sunumdaki numarayla karışmasın diye beyazla kapatılır"""
+    if pg.parent.metadata.get('title') == 'ek': return []
     W = pg.get_text('words', clip=pymupdf.Rect(kirp)); out = []
     for w in W:
-        if w[0] < 66 and re.fullmatch(r'\d(\.\d)?\.', w[4]):
+        if (w[0] < 66 and re.fullmatch(r'\d\.', w[4])) or (w[0] < 90 and re.fullmatch(r'\d\.\d\.', w[4])):
             sag = min([v[0] for v in W if abs(v[1] - w[1]) < 4 and v[0] > w[0] + 2 and v is not w] or [w[2] + 3])
             out.append((w[0] - 4, w[1] - .5, max(w[2], min(sag - 1.5, w[2] + 5)), w[3] + .5))
     return out

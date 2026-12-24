@@ -2,7 +2,7 @@
 python sunum.py <sınıf> <YAZILI klasörü> <çıktı.pptx>"""
 import sys, io, importlib
 from motor import *
-from ortak import sayfa, bul, numaralar, yerlesim, parcala, pymupdf
+from ortak import sayfa, bul, kaynak, numaralar, yerlesim, parcala, pymupdf
 from pptx.dml.color import RGBColor
 from PIL import ImageDraw
 SIN = int(sys.argv[1]); KOK = sys.argv[2]; I = importlib.import_module(f'icerik{SIN}')
@@ -87,7 +87,7 @@ def soru(d, k, q):
         b = balon(d, s, 3.05, 1.95, 'Puanı kaçırma!', q['ipucu'], LT, DK); b.line.color.theme_color = YESIL; b.line.width = Pt(3)
         e = d.sekil(s.shapes, M.ROUNDED_RECTANGLE, 10.6, 5.12, 2.35, .42, YESIL, 'MEB çözümüne uygun' if q['resmi'] else 'Önerilen cevap', 14, DK, r=.1, ad='Damga'); c.yeni((e.shape_id, 'zoom', 300), (b.shape_id, 'zoom', 400))
     d.maskot(s, 11.05, 5.68, 1.3, 'dusun' if oku else 'mutlu'); 
-    d.yazi(s, .35, 7.13, 9.5, .25, f'MEB örnek sorusu, {q["pdf"][0]}', 12, GRI)
+    d.yazi(s, .35, 7.13, 9.5, .25, kaynak(q['pdf']), 12, GRI)
     c.bitir(s)
 
 d = Deste(SIN, I.RENK, I.MASKOT, I.CIKTI); n = sum(q['tip'] == 'soru' for q in I.SORULAR)

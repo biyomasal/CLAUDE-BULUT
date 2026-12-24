@@ -171,7 +171,7 @@ class Deste:
         d.sekil(s.shapes, M.ROUNDED_RECTANGLE, .8, 5.55, 5.6, .7, SARI, 'MEB örnek sorularıyla hazırlık', 20, DK, r=.2)
     def senaryo(d, baslik, nt, not_):
         s = d.yeni('Bilgi', baslik, not_); n = len(d.cikti[0][2]); r = len(d.cikti)
-        W = [1.5, 12.1 - 1.5 - n * 1.3] + [1.3] * n; H = min(.6, 3.7 / (r + 2)); z0 = 14 if r > 5 else 16
+        k0, ks = (1.0, 1.1) if n > 4 else (1.5, 1.3); W = [k0, 12.1 - k0 - n * ks] + [ks] * n; H = min(.6, 3.7 / (r + 2)); z0 = 12 if r > 7 else 14 if r > 5 else 16
         t = s.shapes.add_table(r + 2, n + 2, Inches(.6), Inches(1.45), Inches(12.1), Inches(H * (r + 2))).table
         d.tablo_stil(t, W)
         for j, v in enumerate(['Kod', 'Ne isteniyor?'] + [f'Senaryo {i+1}' for i in range(n)]): d.hucre(t.cell(0, j), v, z0, LT, True, KOYU, A.LEFT if j < 2 else A.CENTER)
