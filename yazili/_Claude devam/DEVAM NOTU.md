@@ -42,6 +42,11 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - MEB videolarında 5 çıktı adı ekrana sığsın diye kısa yazılıdır (10.1.6, 11.1.4, 11.1.5, 11.1.6, 11.1.9); YouTube metninde programdaki tam adları var (youtube.py, TAM).
 - Kural (öğretmen onayı): kitapta açıkça yazmayan bilgi cevapta istenmez; gerekiyorsa soru metninde verilir. Buna göre değişenler: 9 Sen. 3 S6.2, 10 Sen. 2 S4.2, 10 Sen. 3 S7.1, 11 Sen. 1 S7 (çözüm), 11 Sen. 3 S6, 11 Sen. 5 S4.2 ve S7. Hareketsizlik, kas ve kemik kaybı: 11 kitabı s. 98.
 
+## Shorts (24.12.2026)
+- 15 dikey video (1080x1920, 60-90 sn): her sınıfta 1 MEB örnek sorusu + her senaryodan 1 soru ve cevabı. Öğretmenin kararı: 1 soru ve cevabı, 60-90 sn, efekt ve hafif müzik (betik üretir), seslendirme yok.
+- Betikler: `yazili_ornek/gorsel_shorts.py` (büyük yazılı grafikler, `gorsel_shorts/` klasörüne), `shorts.py <sınıf> <0=MEB | senaryo> <MEB YAZILI klasörü> <çıktı>` (`--kare` ile kontrol kareleri), `youtube_shorts.py` (aynı sırayla).
+- Metinler `yazili/<sınıf>/Shorts/` içinde. Videolar depoya konmadı, sohbetten verildi; betikle yeniden üretilir.
+
 ## Sıradaki iş
 1. Öğretmen 12 yazılı örneğini inceleyecek (yanıtları Claude yazdı). Düzeltmeler sorular dosyalarında yapılıp yeniden üretilecek.
 2. YouTube metinleri ve kapaklar hazır: `Yazılı örnekleri/YouTube`, betik `python youtube_yazili.py 9 1 <çıktı klasörü>`. Kapakta ve açılışta "MEB sorularına benzer" yazar. Öğretmen ÖDSGM adının geçmemesini istedi.
