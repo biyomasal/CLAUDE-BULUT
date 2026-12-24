@@ -21,8 +21,15 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - Aynı şeyi soran sorular tekrar edilmeyecek: yeni PDF'teki kalır, eskisi çıkar. Çıkan 7 eski soru icerik dosyalarındaki CIKAN listesinde, nedeniyle yazılı.
 - Bu hazırlık 9, 10 ve 11 için; 12 hariç. Sorular senaryodaki 1. dönem 2. yazılı çıktılarına göre seçiliyor.
 
+## Yazılı örnekleri (kendi sorularımız, 24.12.2026)
+- MEB örnek sorusu işi (sunum, video, YouTube) öğretmen tarafından tamamlandı sayıldı.
+- MEB sorularına paralel, özgün 82 soruyla 12 yazılı örneği hazırlandı: 9 (4 senaryo, 27 soru), 10 (3 senaryo, 19 soru), 11 (5 senaryo, 36 soru). Dosyalar `yazili/<sınıf>/Yazılı örnekleri/` içinde Word ve PDF.
+- Her dosyada: soru kâğıdı (ilk 4 sayfa), öğrenme çıktısı ve puanlama tablosu, çözümler (tam, kısmi, sıfır puan). Soru sayıları MEB senaryo tablosuna uyar, puan toplamı 100. MEB adı ve logosu kullanılmaz, "MEB yayını değildir" notu var.
+- Betikler `betikler/yazili_ornek/`: sorular sorular9/10/11.py'de, görseller gorsel.py ve gorsel_ek.py'de. Üretim: `python gorsel.py`, sonra `bash uret.sh 9`. Sığmayan senaryoda SIKI ile cevap satırı daraltılır.
+
 ## Sıradaki iş
-1. Öğretmen 10 ve 11'i incelesin, düzeltme isterse icerik10.py ya da icerik11.py'de yapılıp ikisi yeniden üretilsin.
+1. Öğretmen 12 yazılı örneğini inceleyecek (yanıtları Claude yazdı). Düzeltmeler sorular dosyalarında yapılıp yeniden üretilecek.
+2. Onaydan sonra istenirse bu sorulardan maskotlu kart biçiminde sunum ya da video.
 
 ## Öğretmenin bakması gereken cevaplar
 - "MEB çözümüne uygun" yazan cevaplar 2026-2027 çözümlerinden kısaltıldı. "Önerilen cevap" yazan 28 cevabı Claude yazdı.
