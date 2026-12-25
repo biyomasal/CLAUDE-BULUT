@@ -47,6 +47,10 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - Betikler: `yazili_ornek/gorsel_shorts.py` (büyük yazılı grafikler, `gorsel_shorts/` klasörüne), `shorts.py <sınıf> <0=MEB | senaryo> <MEB YAZILI klasörü> <çıktı>` (`--kare` ile kontrol kareleri), `youtube_shorts.py` (aynı sırayla).
 - Metinler `yazili/<sınıf>/Shorts/` içinde. Videolar depoya konmadı, sohbetten verildi; betikle yeniden üretilir.
 
+## Yazılı kâğıtlarının yeni düzeni (25.12.2026)
+- "Öğrenme çıktıları ve puanlama" bölümü, tam/kısmi/sıfır puan ölçütleri kâğıttan kaldırıldı (öğretmen istedi). Sayfa 1-4 boş yazılı, 5-8 "ÇÖZÜMLER": aynı sorular, boşluklara kırmızı yazılmış örnek çözüm.
+- Tablo kutularının cevapları `yazili_ornek/cevap_tablo.py` içinde; bir tablo sorusu değişirse burası da güncellenir. Ölçütler `sorular*.py` içinde duruyor, video ve sunumlar kullanıyor.
+
 ## Sıradaki iş
 1. Öğretmen 12 yazılı örneğini inceleyecek (yanıtları Claude yazdı). Düzeltmeler sorular dosyalarında yapılıp yeniden üretilecek.
 2. YouTube metinleri ve kapaklar hazır: `Yazılı örnekleri/YouTube`, betik `python youtube_yazili.py 9 1 <çıktı klasörü>`. Kapakta ve açılışta "MEB sorularına benzer" yazar. Öğretmen ÖDSGM adının geçmemesini istedi.

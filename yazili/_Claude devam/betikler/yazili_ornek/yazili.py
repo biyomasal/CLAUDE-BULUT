@@ -1,5 +1,6 @@
 """Yazılı örneği üretir (Word).  python yazili.py <sınıf> <çıktı klasörü>"""
-import sys, importlib
+import sys, re, importlib
+from cevap_tablo import T as CT
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH as AL, WD_LINE_SPACING, WD_TAB_ALIGNMENT as TB
@@ -8,7 +9,9 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement as OE
 S = int(sys.argv[1]); CIK = sys.argv[2]; I = importlib.import_module(f'sorular{S}')
 ANA, ORTA, ACIK = {9: ('4B2A9A', '7B52D3', 'EEE9FB'), 10: ('0F5C40', '1F8F66', 'E4F4EC'), 11: ('8A1A51', 'C2417F', 'FBE8F1')}[S]
-GEN = 17.4
+GEN = 17.4; KIRMIZI = 'D00000'; IKI = {(9, 1, 2, 1), (9, 4, 2, 1)}      # iki özellik istenen sorular: çözümde ilk ikisi yazılır
+YENI = {(9, 1): (2,), (9, 4): (2, 4, 6)}      # sayfa başından başlaması gereken sorular
+NOTU = re.compile(r'\s*\((?:[^()]*(?:yeterli|kabul ed)[^()]*)\)')      # öğretmene notlar çözümde görünmez
 ADRES = [('biyolojirehberi.com', 'https://biyolojirehberi.com'), ('YouTube: @BiyoRehber', 'https://www.youtube.com/@BiyoRehber'), ('Instagram: @biyolojininrehberi', 'https://www.instagram.com/biyolojininrehberi/')]
 def ek(p, ad, **a):
     e = OE(ad); [e.set(qn('w:' + k), str(v)) for k, v in a.items()]; p.append(e); return e
@@ -60,7 +63,8 @@ class Belge:
         if pt: r.font.size = Pt(pt)
         if renk: r.font.color.rgb = RGBColor.from_string(renk)
         return r
-    def tablo(s, sat, en, bos=0, sol=.8, bas=True, pt=9.5, orta=False):
+    def tablo(s, sat, en, bos=0, sol=.8, bas=True, pt=9.5, orta=False, cev=None):
+        cev = iter(cev) if cev else None
         t = s.d.add_table(len(sat), len(sat[0])); t.autofit = False; t.alignment = TA.LEFT; pr = t._tbl.tblPr; ek(pr, 'w:tblInd', w=int(sol * 567) + 108, type='dxa'); k = ek(pr, 'w:tblBorders')
         for y in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'): ek(k, 'w:' + y, val='single', sz=4, space=0, color='8A8A8A')
         o = min(1, (GEN - sol) / sum(en)); en = [e * o for e in en]
@@ -72,10 +76,12 @@ class Belge:
             if bas and i == 0: ek(row._tr.get_or_add_trPr(), 'w:tblHeader')
             for j, v in enumerate(sr):
                 h = row.cells[j]; h.width = Cm(en[j]); h.vertical_alignment = VA.CENTER; q = h.paragraphs[0]; q.paragraph_format.space_after = Pt(2); q.paragraph_format.space_before = Pt(2); q.paragraph_format.keep_with_next = i < len(sat) - 1
-                baslik = bas and i == 0; s.yaz(q, v, baslik or (j == 0 and len(sr) > 1 and len(v) < 32), pt=pt, renk='FFFFFF' if baslik else None)
+                baslik = bas and i == 0; c = next(cev) if cev and i and not v else None; s.yaz(q, c or v, bool(c) or baslik or (j == 0 and len(sr) > 1 and len(v) < 32), pt=pt, renk=KIRMIZI if c else 'FFFFFF' if baslik else None)
                 if baslik: boya(h, ORTA)
                 elif j == 0 and len(sr) > 1 and v: boya(h, ACIK)
                 if baslik or orta or (j and kisa[j]): q.alignment = AL.CENTER
+                if c and not any(sr): q.alignment = AL.LEFT if '\n' in c else AL.CENTER
+        assert cev is None or next(cev, None) is None
         s.p('', son=2, pt=4).paragraph_format.line_spacing = Pt(6); return t
     def govde(s, L, no):
         ilk = True
@@ -93,19 +99,37 @@ class Belge:
                 if x[3]: s.p(x[3], sol=.8, hiza=AL.CENTER, kal=True, pt=9, i=True)
             elif x[0] == 'not': s.p('Not: ' + x[1], sol=.8, kal=True, i=True, pt=9.5)
             ilk = False
+    def cevap(s, L, n, sol):
+        """soru kâğıdındaki boşlukla aynı yükseklikte çerçevesiz alan, içinde kırmızı örnek çözüm"""
+        t = s.d.add_table(1, 1); t.autofit = False; ek(t._tbl.tblPr, 'w:tblInd', w=int(sol * 567) + 108, type='dxa'); w = GEN - sol; t._tbl.tblGrid.find(qn('w:gridCol')).set(qn('w:w'), str(int(w * 567))); h = t.rows[0].cells[0]; h.width = Cm(w); t.rows[0].height = Pt(n * getattr(I, 'SIKI', {}).get(s.n, 17)); ek(t.rows[0]._tr.get_or_add_trPr(), 'w:cantSplit')
+        for i, x in enumerate(L): q = h.paragraphs[0] if i == 0 else h.add_paragraph(); q.paragraph_format.space_after = Pt(2); q.paragraph_format.line_spacing = 1.05; s.yaz(q, x, True, pt=9.5, renk=KIRMIZI)
     def bosluk(s, n):
         for i in range(n): s.p('', kal=i < n - 1, son=0).paragraph_format.line_spacing = Pt(getattr(I, 'SIKI', {}).get(s.n, 17))
-    def parca(s, p, no):
+    def parca(s, p, no, cz=None):
+        O = [NOTU.sub('', x).replace('; bu nedenle homeostazi yanıtı da kabul edilir.', '.') for x in p['ornek']]; O = [re.sub(r' Adaptasyon yanıtı da kabul edilir:.*$', '', x) for x in O]
+        if cz in IKI: O = O[:2]
         *on, kok = p['kok'].split('|'); ilk = True
         for x in on: q = s.p('', sol=1.7, as_=.9, kal=True); s.yaz(q, no + '\t', True); s.yaz(q, x); ilk = False
         q = s.p('', sol=1.7 if no else .8, as_=.9 if ilk and no else 0, kal=True); s.yaz(q, (no + '\t' if ilk and no else '') + kok, True); s.yaz(q, f' ({p["puan"]}\u00a0puan)', False, True, 9)
         a = p['alan']
-        if isinstance(a, int): s.bosluk(a)
-        elif a[0] == 'tablo': s.tablo(a[1], a[2], a[3])
+        if isinstance(a, int): s.cevap(O, a, 1.7 if no else .8) if cz else s.bosluk(a)
+        elif a[0] == 'tablo':
+            k, alt = CT[cz] if cz else (None, []); s.tablo(a[1], a[2], a[3] * (.5 if alt and cz[:2] == (11, 5) else 1), cev=k)
+            if alt: s.cevap(alt, 1, .8)
         elif a[0] == 'iddia':
             for i, x in enumerate(a[1], 1):
                 q = s.p('', sol=2.3, as_=.6, kal=True, son=3); s.yaz(q, f'•\t{i}. İddia: ', True); s.yaz(q, f'“{x}”', i=True)
-                q = s.p('', sol=2.3, kal=True, son=3); s.yaz(q, 'Değerlendirmem: ', True); s.yaz(q, '(    ) Bilimsel olarak doğru     (    ) Bilimsel olarak hatalı'); s.p('Gerekçem ve dayanağım:', True, sol=2.3, kal=True, son=0); s.bosluk(3)
+                q = s.p('', sol=2.3, kal=True, son=3); s.yaz(q, 'Değerlendirmem: ', True); 
+                if cz:
+                    m = re.match(rf'{i}\. iddia bilimsel olarak (hatalı|doğru)(?:dır|dur)\. (.+)$', O[i - 1]); h, g = m[1], m[2]
+                    for ad in ('doğru', 'hatalı'): s.yaz(q, '('); s.yaz(q, ' X ' if ad == h else '    ', True, renk=KIRMIZI); s.yaz(q, f') Bilimsel olarak {ad}     ')
+                else: s.yaz(q, '(    ) Bilimsel olarak doğru     (    ) Bilimsel olarak hatalı')
+                s.p('Gerekçem ve dayanağım:', True, sol=2.3, kal=True, son=0); s.cevap([g], 3, 2.3) if cz else s.bosluk(3)
+    def sorular(s, L, coz=False):
+        for i, q in enumerate(L, 1):
+            n0 = len(s.d.element.body); s.govde(q['govde'], i); tek = len(q['parca']) == 1
+            if i in YENI.get((S, s.n), ()): next(x for x in s.d.paragraphs if x._p is s.d.element.body[n0 - 1]).paragraph_format.page_break_before = True
+            for j, p in enumerate(q['parca'], 1): s.parca(p, '' if tek else f'{i}.{j}.', (S, s.n, i, j) if coz else None)
     def yaz_(s):
         d = s.d; L = I.SENARYO[s.n]
         t = d.add_table(1, 2); t.autofit = False; ek(t._tbl.tblPr, 'w:tblInd', w=108, type='dxa')
@@ -116,22 +140,7 @@ class Belge:
         s.p('', son=0).paragraph_format.line_spacing = Pt(6)
         t = s.tablo([['Adı Soyadı:', '', 'Sınıfı / No:', '', 'Puanı:', '']], [2.3, 6.6, 2.4, 2.7, 1.5, 1.9], sol=0, bas=False); t.rows[0].height = Cm(.75)
         for h in t.rows[0].cells: [setattr(r, 'bold', True) for r in h.paragraphs[0].runs]
-        for i, q in enumerate(L, 1):
-            s.govde(q['govde'], i); tek = len(q['parca']) == 1
-            for j, p in enumerate(q['parca'], 1): s.parca(p, '' if tek else f'{i}.{j}.')
-        q = d.add_heading('ÖĞRENME ÇIKTILARI VE PUANLAMA', 1); q.paragraph_format.page_break_before = True
-        s.tablo([['Soru no', 'Öğrenme çıktısı', 'Beceriler']] + [[str(i), f'BİY.{q["kod"]}. {I.CIKTI[q["kod"]][0]}', I.CIKTI[q['kod']][1]] for i, q in enumerate(L, 1)], [1.6, 11.2, 4.6], sol=0)
-        no = [(str(i) if len(q['parca']) == 1 else f'{i}.{j}', p['puan']) for i, q in enumerate(L, 1) for j, p in enumerate(q['parca'], 1)] + [('Toplam', 100)]
-        w = [1.05] * (len(no) - 1) + [1.6]; s.tablo([[a for a, _ in no], [str(b) for _, b in no]], w, sol=0, pt=9, orta=True)
-        s.p('Bu yazılı örneği, MEB’in yayımladığı konu soru dağılım tablosundaki soru sayılarına uygun ve MEB örnek sorularına paralel olarak hazırlanmıştır. MEB yayını değildir.', i=True, pt=8.5)
-        d.add_heading('ÇÖZÜMLER', 1)
-        for i, q in enumerate(L, 1):
-            for j, p in enumerate(q['parca'], 1):
-                d.add_heading(f'{i}.' if len(q['parca']) == 1 else f'{i}.{j}.', 2).add_run(f'  TAM PUAN ({p["puan"]} PUAN)')
-                s.p(p['tam'], sol=.8, kal=True, i=True); s.p('Örnek yanıt', True, sol=.8, kal=True, son=2)
-                for x in p['ornek']: s.p('•\t' + x, sol=1.3, as_=.5, son=2, kal=x == p['ornek'][-1])
-                s.p('Kısmi puan', True, sol=.8, kal=True, son=2).paragraph_format.space_before = Pt(5)
-                for x, pu in p['kismi']: s.p(f'•\t{x} ({pu}\u00a0puan)', sol=1.3, as_=.5, son=2, kal=True)
-                q2 = s.p('', sol=.8); q2.paragraph_format.space_before = Pt(5); s.yaz(q2, 'Sıfır puan: ', True); s.yaz(q2, 'Cevap yoktur veya tamamen yanlış bilgiler içerir.')
-        ad = f'{CIK}/Biyoloji {S} - 2026-2027 - 1. Dönem 2. Yazılı Örneği - Senaryo {s.n}.docx'; d.settings.element.find(qn('w:zoom')).set(qn('w:percent'), '100'); sirala(d); d.save(ad); return ad
+        s.sorular(L); s.p('Bu yazılı örneği MEB örnek sorularına paralel, özgün olarak hazırlanmıştır. MEB yayını değildir.', i=True, pt=8.5)
+        q = d.add_heading('ÇÖZÜMLER', 1); q.paragraph_format.page_break_before = True; s.sorular(L, True)
+        ad = f'{CIK}/Biyoloji {S} - 2026-2027 - 1. Dönem 2. Yazılı Örneği - Senaryo {s.n}.docx'; d.settings.element.find(qn('w:zoom')).set(qn('w:percent'), '100'); s.p('', son=0, pt=2) if d.element.body[-2].tag.endswith('tbl') else None; sirala(d); d.save(ad); return ad
 for n in I.SENARYO: print(Belge(n).yaz_())
