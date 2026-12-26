@@ -90,3 +90,8 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
   - `python video.py 9 <YAZILI klasörü> cikti.mp4` (`--kare` eklenirse yalnızca kontrol kareleri üretir)
 - Eski biçim: motor.py, d9/d10/d11.py, crop.py, montaj.py, goster.ps1.
 - Gerekenler: Python 3.12+, python-pptx, PyMuPDF, Pillow, numpy, ffmpeg. PowerPoint gerekmez. Yazı tipleri betikler/fontlar içinde (OFL lisanslı).
+
+## Site PDF düzeltmesi (biyolojirehberi.com, 1. dönem 1. yazılı)
+- Sitedeki 14 kazanım ve 13 senaryo PDF'i 2026 programı ve MEB kitaplarıyla karşılaştırıldı; 10 kazanım ve 5 senaryo PDF'i düzeltildi.
+- Betik: `betikler/site_duzeltme/uret.py <site pdf klasörü> <çıktı klasörü>`; yeni soru metinleri `sorular.py` içinde.
+- Dosya adları sitedekiyle aynıdır, `yazili_pdf/` klasörüne üzerine kopyalanır. PDF'ler (MEB soruları içerdiği için) depoya konmadı. Siteye yüklemeyi öğretmen yapar.
