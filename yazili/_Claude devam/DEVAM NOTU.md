@@ -55,6 +55,7 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - Öğretmen eski 60 sn tek soruluk Shorts'ları (geri sayımlı) ve 24 sn'lik animasyonlu denemeyi beğenmedi. Yeni biçim: her senaryo tek Shorts, bütün sorular hızlıca önce soru sonra kırmızı cevap, 60 sn, geri sayım yok.
 - Sorular MEB örnek sorularından: önce 2026-2027, sonra geçmiş yıllar, yetmeyen yerde kendi yazılımızdan ("Özgün soru" yazar). Program dışı 6 soru (CIKAN) kullanılmaz. Shorts senaryoları kâğıtlardaki senaryolarla aynı sorular değildir.
 - Kapaktaki soru sayısı ana soru sayısıdır (alt sorular sayılmaz).
+- Öğretmen müzik ve efekti yüksek buldu, kısıldı (efekt .3, müzik .09, yaklaşık -25 LUFS). Yalnız sesi yenilemek için `shorts_hizli.py ... --ses`.
 - Betikler: `shorts_sorular.py` (metinler), `shorts_hizli.py <sınıf> <senaryo> <çıktı>` (YAZILI_ORNEK ve MEB_YAZILI ortam değişkenleri gerekir), `youtube_hizli.py <çıktı>`.
 
 ## Sıradaki iş

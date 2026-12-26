@@ -1,7 +1,8 @@
 """Hızlı Shorts: bir senaryonun bütün soruları, önce soru sonra cevabı (~60 sn).  python shorts_hizli.py <sınıf> <senaryo> <çıktı klasörü> [--kare]
 Metinler sorular<sınıf>.py'deki soru ve cevapların kısaltılmışıdır. (no, simge ya da görsel adı, soru, cevap)"""
 import sys, ast
-S0, N0, KLA = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; KARE = '--kare' in sys.argv; sys.argv = ['x', str(S0), str(N0), 'x']
+S0, N0, KLA = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; KARE = '--kare' in sys.argv; SES = '--ses' in sys.argv      # --ses: var olan videonun yalnız sesini yeniler
+sys.argv = ['x', str(S0), str(N0), 'x']
 import video as v, video_yazili as vy
 from video_yazili import *
 v.W, v.H = W, H = 1080, 1920; zemin.cache_clear()
@@ -86,7 +87,9 @@ yol = f'{KLA}/Biyoloji {S0} - Shorts Senaryo {N0} (hızlı tekrar).mp4'; wv = f'
 for s in L:
     for t0, ad in s.ses: e = efekt(ad); k = int((z + t0) * SR); a[k:k + len(e)] += e
     z += round(s.sure * FPS) / FPS
-a = np.clip(a[:n] * .8 + .16 * muzik(SURE, S0)[:n], -1, 1); w = wave.open(wv, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32000).astype('<i2').tobytes()); w.close()
+a = np.clip(a[:n] * .3 + .09 * muzik(SURE, S0)[:n], -1, 1); w = wave.open(wv, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32000).astype('<i2').tobytes()); w.close()
+if SES:
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', yol, '-i', wv, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'volume=8dB,alimiter=limit=0.85:level=false', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', yol + '.yeni.mp4'], check=True); os.replace(yol + '.yeni.mp4', yol); print('Ses yenilendi', yol); sys.exit()
 P = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wv, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-af', 'volume=8dB,alimiter=limit=0.85:level=false', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', yol], stdin=subprocess.PIPE)
 for s in L:
     for k in range(round(s.sure * FPS)): P.stdin.write(s.ciz(k / FPS).convert('RGB').tobytes())
