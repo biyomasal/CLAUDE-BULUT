@@ -51,6 +51,12 @@ Yeni oturumda Claude'a şunu yaz: "_Claude devam klasöründeki DEVAM NOTU.md do
 - "Öğrenme çıktıları ve puanlama" bölümü, tam/kısmi/sıfır puan ölçütleri kâğıttan kaldırıldı (öğretmen istedi). Sayfa 1-4 boş yazılı, 5-8 "ÇÖZÜMLER": aynı sorular, boşluklara kırmızı yazılmış örnek çözüm.
 - Tablo kutularının cevapları `yazili_ornek/cevap_tablo.py` içinde; bir tablo sorusu değişirse burası da güncellenir. Ölçütler `sorular*.py` içinde duruyor, video ve sunumlar kullanıyor.
 
+## Shorts, hızlı tekrar biçimi (26.12.2026)
+- Öğretmen eski 60 sn tek soruluk Shorts'ları (geri sayımlı) ve 24 sn'lik animasyonlu denemeyi beğenmedi. Yeni biçim: her senaryo tek Shorts, bütün sorular hızlıca önce soru sonra kırmızı cevap, 60 sn, geri sayım yok.
+- Sorular MEB örnek sorularından: önce 2026-2027, sonra geçmiş yıllar, yetmeyen yerde kendi yazılımızdan ("Özgün soru" yazar). Program dışı 6 soru (CIKAN) kullanılmaz. Shorts senaryoları kâğıtlardaki senaryolarla aynı sorular değildir.
+- Kapaktaki soru sayısı ana soru sayısıdır (alt sorular sayılmaz).
+- Betikler: `shorts_sorular.py` (metinler), `shorts_hizli.py <sınıf> <senaryo> <çıktı>` (YAZILI_ORNEK ve MEB_YAZILI ortam değişkenleri gerekir), `youtube_hizli.py <çıktı>`.
+
 ## Sıradaki iş
 1. Öğretmen 12 yazılı örneğini inceleyecek (yanıtları Claude yazdı). Düzeltmeler sorular dosyalarında yapılıp yeniden üretilecek.
 2. YouTube metinleri ve kapaklar hazır: `Yazılı örnekleri/YouTube`, betik `python youtube_yazili.py 9 1 <çıktı klasörü>`. Kapakta ve açılışta "MEB sorularına benzer" yazar. Öğretmen ÖDSGM adının geçmemesini istedi.
