@@ -18,7 +18,7 @@ METIN = {(9, 1): [
  ('5', '🦷', 'Diş minesi zayıf. Hangi mineral eksik?', 'Flor'),
  ('6.1', 'kilcal', 'Suyu ince boruda yükselten iki kuvvet hangileri?', 'Kohezyon: su - su çekimi\nAdezyon: su - cam çekimi'),
  ('6.2', '🌱', 'Bu kuvvetler bitkinin ne işine yarar?', 'Su, kökten yaprağa kopmadan taşınır.')]}
-SOR_ = METIN[S0, N0]; KIRMIZI = (208, 0, 0); X, G = 40, 920; EF = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109); GIR, BIT = 2.0, 3.2
+SOR_ = METIN[S0, N0]; assert len({m[0].split('.')[0] for m in SOR_}) == len(SOR); KIRMIZI = (208, 0, 0); X, G = 40, 920; EF = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109); GIR, BIT = 2.0, 3.2
 kel = lambda t: len(t.split())
 def paramesyum():
     im = Image.new('RGBA', (1300, 700), (0, 0, 0, 0)); d = ImageDraw.Draw(im); P = []
@@ -49,8 +49,8 @@ class Kart:
         s.ses = [(0, 'gec'), (s.ts, 'ding')]
     def ciz(s, t):
         b = zemin('koyu').copy(); d = ImageDraw.Draw(b); sol(b, etiket(f'{S0}. SINIF', 44, SARI, DK), 20, 70); sol(b, etiket(f'SENARYO {N0}', 44, BEYAZ, DK), 252, 70)
-        n = len(SOR_); w = (G - (n - 1) * 8) / n
-        for k in range(n): x = X + k * (w + 8); d.rounded_rectangle((x, 186, x + w, 200), 7, fill=tuple(int(a * .75 + c * .25) for a, c in zip(KOYU, BEYAZ)));  k <= s.i and d.rounded_rectangle((x, 186, x + max(14, w * (min(1, t / s.sure) if k == s.i else 1)), 200), 7, fill=SARI)
+        n = len(SOR); w = (G - (n - 1) * 8) / n; no_ = int(s.no.split('.')[0]) - 1; gr = [j for j, m in enumerate(SOR_) if int(m[0].split('.')[0]) - 1 == no_]; or_ = (s.i - gr[0] + min(1, t / s.sure)) / len(gr)
+        for k in range(n): x = X + k * (w + 8); d.rounded_rectangle((x, 186, x + w, 200), 7, fill=tuple(int(a * .75 + c * .25) for a, c in zip(KOYU, BEYAZ)));  k <= no_ and d.rounded_rectangle((x, 186, x + max(14, w * (or_ if k == no_ else 1)), 200), 7, fill=SARI)
         u = yum(pr(t, 0, .3)); dx = int((1 - u) * 1000); b.paste(s.k, (X - 24 + dx, s.y - 24), s.k); sol(b, etiket(f'SORU {s.no}', 46, SARI, DK), X + 12 + dx, s.y - 60)
         if t < s.ts:
             for k in range(3): r = 13 + 6 * math.sin(t * 8 - k); d.ellipse((440 + k * 60 - r, s.top + 90 - r, 440 + k * 60 + r, s.top + 90 + r), fill=ACIK)
@@ -59,7 +59,7 @@ class Kart:
 class Giris:
     sure = GIR; ses = [(.05, 'pop'), (.5, 'pop')]
     def ciz(s, t):
-        b = zemin('koyu').copy(); d = ImageDraw.Draw(b); sol(b, etiket(f'{S0}. SINIF BİYOLOJİ', 52, SARI, DK), 20, 150); y = yazi(f'{len(SOR_)} soru\n60 saniye', 180, BEYAZ, 940, 800, ar=1.); yapis(b, y, 50 + y.width / 2, 290 + y.height / 2, 1 + .04 * math.sin(t * 7)); z = yazi(f'1. dönem 2. yazılı\nSenaryo {N0}', 68, ACIK, 900, 700, ar=1.15); sol(b, z, 50, 720)
+        b = zemin('koyu').copy(); d = ImageDraw.Draw(b); sol(b, etiket(f'{S0}. SINIF BİYOLOJİ', 52, SARI, DK), 20, 150); y = yazi(f'{len(SOR)} soru\n60 saniye', 180, BEYAZ, 940, 800, ar=1.); yapis(b, y, 50 + y.width / 2, 290 + y.height / 2, 1 + .04 * math.sin(t * 7)); z = yazi(f'1. dönem 2. yazılı\nSenaryo {N0}', 68, ACIK, 900, 700, ar=1.15); sol(b, z, 50, 720)
         d.ellipse((250, 930, 750, 1430), fill=ACIK); yapis(b, maskot(340, 'mutlu', 1.), 512, 1180 - abs(math.sin(t * 5)) * 24, 1, math.sin(t * 4) * 6); yapis(b, etiket('Kaçını bileceksin?', 62, SARI, DK, 36), 500, 1510, max(0, zip_(pr(t, .4, .35)))); return b
 class Bitis:
     sure = BIT; ses = [(0, 'gec'), (.2, 'fanfar')]
